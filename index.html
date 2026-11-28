@@ -2431,9 +2431,13 @@
         top: 2vh;
         right: -30vw;
         width: clamp(180px, 42vw, 300px);
-        opacity: 0.3;
       }
-      .sol-disco::before { opacity: 0.4; }
+      /* Las reglas por estación llevan `body[data-estacion-actual=...]`, así
+         que hay que igualar esa especificidad o el disco recupera su brillo
+         justo en ámbar y verde, que es donde tapaba el texto. */
+      body[data-estacion-actual] .sol-disco { opacity: 0.3; }
+      body[data-estacion-actual] .sol-disco::before { opacity: 0.4; }
+      body[data-estacion-actual="alba"] .sol-disco { opacity: 0.1; }
 
       /* Aire al pie de cada estación para que la acción flotante no tape
          el último control (pills de ámbar, enlaces de rojo). */
