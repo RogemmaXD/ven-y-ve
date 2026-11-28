@@ -2517,6 +2517,11 @@
       font-size: 0.9rem;
     }
 
+    /* Al saltar con un enlace interno, la estación recibe el foco para que el
+       teclado siga a la vista. No es un control, así que no lleva anillo. */
+    .estacion[tabindex="-1"]:focus,
+    .estacion[tabindex="-1"]:focus-visible { outline: none; }
+
     /* El cargador de fotos es una herramienta del equipo, no del visitante:
        solo aparece abriendo la página con ?editor=1. */
     .label-subir-foto { display: none; }
@@ -4676,6 +4681,45 @@
         actualizar();
       }
 
+      /* ======================================================================
+         9.b ENLACES INTERNOS QUE NO SE MUEREN
+         Un <a href="#estacion-amarillo"> deja de responder en cuanto la URL ya
+         termina en esa misma ancla: el navegador no repite la navegación y el
+         botón queda mudo a partir del segundo toque. Le pasaba al CTA
+         principal, al semáforo de la barra y a los pasos entre estaciones.
+         Aquí el desplazamiento se hace a mano, así que siempre responde.
+         ====================================================================== */
+      function configurarEnlacesInternos() {
+        document.addEventListener("click", (ev) => {
+          if (!ev.target || typeof ev.target.closest !== "function") return;
+          const enlace = ev.target.closest('a[href^="#"]');
+          if (!enlace) return;
+
+          const href = enlace.getAttribute("href") || "";
+          if (href.length < 2) return;            // un "#" suelto no es destino
+          const destino = document.getElementById(href.slice(1));
+          if (!destino) return;                   // enlaces que el JS ya reescribió
+
+          ev.preventDefault();
+          destino.scrollIntoView({
+            behavior: prefiereMenosMovimiento ? "auto" : "smooth",
+            block: "start"
+          });
+
+          /* Que el teclado y los lectores de pantalla aterricen donde aterriza
+             la vista: es lo que hace útil el enlace "Ir al contenido". */
+          if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
+          destino.focus({ preventScroll: true });
+
+          /* La dirección sigue reflejando dónde está, pero sin llenar el
+             historial: el botón "atrás" debe sacar de la página, no devolver
+             estación por estación. */
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", href);
+          }
+        });
+      }
+
       /* Las fotos reales del templo y de la gente son la prueba de confianza
          más fuerte para alguien que nunca ha entrado. Si existen en /assets se
          muestran solas; si no, queda el dibujo de referencia y nada se rompe. */
@@ -5077,6 +5121,7 @@
           d.addEventListener("click", (ev) => { if (ev.target === d) cerrarModal(d); });
         });
 
+        configurarEnlacesInternos();
         configurarFoto("input-foto-fachada", "img-foto-fachada", "placeholder-fachada");
         configurarFoto("input-foto-interior", "img-foto-interior", "placeholder-interior");
         configurarScroll();
