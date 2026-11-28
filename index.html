@@ -4701,15 +4701,21 @@
           if (!destino) return;                   // enlaces que el JS ya reescribió
 
           ev.preventDefault();
-          destino.scrollIntoView({
-            behavior: prefiereMenosMovimiento ? "auto" : "smooth",
-            block: "start"
-          });
+          const y = destino.getBoundingClientRect().top + window.scrollY;
 
-          /* Que el teclado y los lectores de pantalla aterricen donde aterriza
-             la vista: es lo que hace útil el enlace "Ir al contenido". */
-          if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
-          destino.focus({ preventScroll: true });
+          /* Un click de teclado (Enter sobre el enlace) llega con detail 0.
+             En ese caso el salto es instantáneo y el foco viaja con la vista,
+             que es lo que hace útil el enlace "Ir al contenido".
+             Con dedo o ratón no se toca el foco: moverlo mientras el
+             desplazamiento está en marcha lo cancela, y el botón parece
+             muerto aunque la dirección sí haya cambiado. */
+          if (ev.detail === 0) {
+            window.scrollTo({ top: y, behavior: "auto" });
+            if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
+            destino.focus({ preventScroll: true });
+          } else {
+            window.scrollTo({ top: y, behavior: prefiereMenosMovimiento ? "auto" : "smooth" });
+          }
 
           /* La dirección sigue reflejando dónde está, pero sin llenar el
              historial: el botón "atrás" debe sacar de la página, no devolver
