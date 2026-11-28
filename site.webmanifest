@@ -1,0 +1,17 @@
+{
+  "name": "VEN Y VE · IECA La Alborada",
+  "short_name": "Ven y ve",
+  "description": "Una pausa de 40 segundos que termina en sanidad, amor y una puerta abierta. IECA La Alborada, Guayaquil.",
+  "lang": "es-EC",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1420",
+  "theme_color": "#0D1420",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
