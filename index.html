@@ -1,0 +1,4647 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="VEN Y VE (Juan 1:46). Iglesia del Evangelio Cuadrangular La Alborada (IECA), Guayaquil. Una pausa de 40 segundos que termina en sanidad y amor.">
+  <meta name="theme-color" content="#0D1420">
+  <title>VEN Y VE · IECA La Alborada · Guayaquil</title>
+
+  <!-- Tipografías de la dirección de arte: Anybody (variable ancho/peso) + Atkinson Hyperlegible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================================================
+       1. TOKENS: "SEÑALÉTICA DEL ALBA" · ROJO -> AMARILLO -> VERDE -> ALBA
+       ======================================================================== */
+    :root {
+      --noche: #0D1420;
+      --noche-suave: #151E2E;
+      --madrugada: #1F180D;
+      --madrugada-suave: #2E2312;
+      --bosque: #071C15;
+      --bosque-suave: #0F2C22;
+      --amarillo: #F5C438;
+      --sodio: #F4A63A;
+      --rojo: #E5372A;
+      --alba: #F7EFE3;
+      --alba-superficie: #EFE3D2;
+      --tinta: #1A1714;
+      --tinta-suave: #433A32;
+      --verde: #1FCB7A;
+      --verde-oscuro: #138F54;
+
+      /* Colores dinámicos de las señales */
+      --senal-acento: #F5C438;
+      --senal-tinta: #1A1714;
+      --sanidad-acento: #1FCB7A;
+      --sanidad-tinta: #1A1714;
+
+      /* Capas semánticas */
+      --z-sol: 1;
+      --z-contenido: 10;
+      --z-topbar: 30;
+      --z-progreso: 40;
+      --z-flash: 55;
+      --z-toast: 60;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: "Anybody", "Trebuchet MS", sans-serif;
+      --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+    }
+
+    @supports (color: oklch(0.5 0.1 100)) {
+      :root {
+        --noche: oklch(0.19 0.025 256);
+        --noche-suave: oklch(0.24 0.028 256);
+        --madrugada: oklch(0.22 0.032 76);
+        --madrugada-suave: oklch(0.28 0.038 76);
+        --bosque: oklch(0.20 0.035 162);
+        --bosque-suave: oklch(0.26 0.042 162);
+        --amarillo: oklch(0.84 0.16 88);
+        --sodio: oklch(0.79 0.145 72);
+        --rojo: oklch(0.60 0.21 27);
+        --alba: oklch(0.955 0.018 75);
+        --alba-superficie: oklch(0.915 0.024 73);
+        --tinta: oklch(0.20 0.012 58);
+        --tinta-suave: oklch(0.35 0.016 58);
+        --verde: oklch(0.76 0.175 154);
+        --verde-oscuro: oklch(0.56 0.14 154);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 17px;
+      background-color: var(--noche);
+      color: var(--alba);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (min-width: 768px) {
+      html { font-size: 18px; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      line-height: 1.5;
+      background-color: var(--noche);
+      color: var(--alba);
+      overflow-x: hidden;
+      transition: background-color 850ms var(--ease-out);
+      min-height: 100svh;
+    }
+
+    /* Transición cromática del semáforo completo hacia el amanecer beige */
+    body[data-estacion-actual="rojo"] { background-color: var(--noche); }
+    body[data-estacion-actual="amarillo"] { background-color: var(--madrugada); }
+    body[data-estacion-actual="verde"] { background-color: var(--bosque); }
+    body[data-estacion-actual="alba"] { background-color: var(--alba); }
+
+    /* Modo Sol Fuerte para leer en exteriores en Guayaquil */
+    body.modo-sol {
+      --noche: #080D15;
+      --madrugada: #141008;
+      --bosque: #04120D;
+      --alba: #FCF8F2;
+      --tinta: #100E0C;
+      --tinta-suave: #25201B;
+    }
+
+    body.modo-sol .capa-sol { opacity: 0.16 !important; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      margin: 0;
+      text-wrap: balance;
+      line-height: 1.04;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+      max-width: 58ch;
+    }
+
+    a { color: inherit; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amarillo);
+      outline-offset: 3px;
+    }
+
+    .estacion-alba :focus-visible,
+    .cierre-alba :focus-visible,
+    dialog :focus-visible {
+      outline-color: var(--tinta);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: var(--z-toast);
+      background: var(--amarillo);
+      color: var(--tinta);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ========================================================================
+       2. CAPAS AMBIENTALES: BARRA DE PROGRESO + LUZ DE SEMÁFORO VIAJERA + FLASH
+       ======================================================================== */
+    .barra-progreso {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: var(--z-progreso);
+      pointer-events: none;
+    }
+
+    .barra-progreso-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--rojo);
+      transition: width 220ms var(--ease-out), background-color 650ms var(--ease-out);
+    }
+
+    body[data-estacion-actual="amarillo"] .barra-progreso-fill { background: var(--amarillo); }
+    body[data-estacion-actual="verde"] .barra-progreso-fill { background: var(--verde); }
+    body[data-estacion-actual="alba"] .barra-progreso-fill { background: var(--sodio); }
+
+    .capa-sol {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: var(--z-sol);
+      overflow: hidden;
+      transition: opacity 600ms var(--ease-out);
+    }
+
+    .sol-disco {
+      position: absolute;
+      top: 5vh;
+      right: -14vw;
+      width: clamp(200px, 54vw, 410px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background-color: var(--rojo);
+      box-shadow:
+        0 0 0 18px rgba(229, 55, 42, 0.14),
+        0 0 0 42px rgba(229, 55, 42, 0.06),
+        0 0 96px rgba(229, 55, 42, 0.36);
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.9;
+      transition:
+        transform 900ms var(--ease-out),
+        background-color 850ms var(--ease-out),
+        box-shadow 850ms var(--ease-out),
+        opacity 700ms var(--ease-out);
+      animation: pulso-semaforo 4.8s var(--ease-out) infinite;
+    }
+
+    .sol-disco::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Estación 2: Luz Amarilla vibrante */
+    body[data-estacion-actual="amarillo"] .sol-disco {
+      background-color: var(--amarillo);
+      box-shadow:
+        0 0 0 20px rgba(245, 196, 56, 0.15),
+        0 0 0 48px rgba(245, 196, 56, 0.07),
+        0 0 115px rgba(245, 196, 56, 0.34);
+      transform: translate3d(-4vw, 24vh, 0) scale(1.03);
+      opacity: 0.72;
+    }
+
+    /* Estación 3: Luz Verde vibrante (mismo lenguaje luminoso que Rojo y Amarillo) */
+    body[data-estacion-actual="verde"] .sol-disco {
+      background-color: var(--verde);
+      box-shadow:
+        0 0 0 20px rgba(31, 203, 122, 0.16),
+        0 0 0 50px rgba(31, 203, 122, 0.07),
+        0 0 120px rgba(31, 203, 122, 0.38);
+      transform: translate3d(-2vw, 44vh, 0) scale(1.06);
+      opacity: 0.68;
+    }
+
+    /* Estación 4: Sol de amanecer suave sobre el fondo beige */
+    body[data-estacion-actual="alba"] .sol-disco {
+      background-color: var(--sodio);
+      box-shadow: 0 0 0 28px rgba(244, 166, 58, 0.08);
+      transform: translate3d(12vw, -18vh, 0) scale(1.16);
+      opacity: 0.13;
+      animation: none;
+    }
+
+    @keyframes pulso-semaforo {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.1); }
+    }
+
+    /* Destello cinematográfico al soltar la carga hacia la Luz Verde */
+    .flash-verde {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-flash);
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 60%, rgba(31, 203, 122, 0.52), rgba(7, 28, 21, 0) 70%);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 550ms var(--ease-out), transform 650ms var(--ease-out);
+    }
+
+    .flash-verde.activo {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    /* ========================================================================
+       3. CABECERA MÓVIL LIMPIA: SEMÁFORO DE 4 PUNTOS (ROJO · AMARILLO · VERDE · ALBA)
+       ======================================================================== */
+    .topbar-fija {
+      position: fixed;
+      top: 10px;
+      left: 0;
+      right: 0;
+      padding: 0 14px;
+      z-index: var(--z-topbar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .topbar-fija > * { pointer-events: auto; }
+
+    .nav-semaforo {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(13, 20, 32, 0.8);
+      border: 1px solid rgba(247, 239, 227, 0.18);
+      backdrop-filter: blur(10px);
+      transition: background-color 450ms var(--ease-out), border-color 450ms var(--ease-out);
+    }
+
+    body[data-estacion-actual="alba"] .nav-semaforo {
+      background: rgba(247, 239, 227, 0.94);
+      border-color: rgba(26, 23, 20, 0.22);
+    }
+
+    .nav-punto {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 7px 6px;
+      border-radius: 999px;
+      min-width: 32px;
+      min-height: 34px;
+      justify-content: center;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .nav-punto:active { transform: scale(0.92); }
+
+    .nav-circulo {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(247, 239, 227, 0.48);
+      background: transparent;
+      flex-shrink: 0;
+      transition: background-color 260ms var(--ease-out), transform 260ms var(--ease-out), border-color 260ms var(--ease-out);
+    }
+
+    body[data-estacion-actual="alba"] .nav-circulo {
+      border-color: rgba(26, 23, 20, 0.42);
+    }
+
+    .nav-punto[aria-current="step"] .nav-circulo {
+      transform: scale(1.24);
+      border-color: transparent;
+    }
+
+    .nav-punto[data-estacion="rojo"][aria-current="step"] .nav-circulo {
+      background-color: var(--rojo);
+      box-shadow: 0 0 10px rgba(229, 55, 42, 0.9);
+    }
+    .nav-punto[data-estacion="amarillo"][aria-current="step"] .nav-circulo {
+      background-color: var(--amarillo);
+      box-shadow: 0 0 10px rgba(245, 196, 56, 0.9);
+    }
+    .nav-punto[data-estacion="verde"][aria-current="step"] .nav-circulo {
+      background-color: var(--verde);
+      box-shadow: 0 0 10px rgba(31, 203, 122, 0.9);
+    }
+    .nav-punto[data-estacion="alba"][aria-current="step"] .nav-circulo {
+      background-color: var(--tinta);
+      box-shadow: 0 0 0 2px var(--sodio);
+    }
+
+    .nav-etiqueta {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--alba);
+      white-space: nowrap;
+    }
+
+    body[data-estacion-actual="alba"] .nav-etiqueta { color: var(--tinta); }
+
+    @media (min-width: 1080px) {
+      .nav-semaforo {
+        position: fixed;
+        left: 26px;
+        top: 50%;
+        transform: translateY(-50%);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 12px;
+        border-radius: 16px;
+      }
+      .nav-punto {
+        justify-content: flex-start;
+        padding: 6px 8px;
+      }
+      .nav-etiqueta {
+        display: inline;
+        opacity: 0.58;
+      }
+      .nav-punto[aria-current="step"] .nav-etiqueta { opacity: 1; }
+      .topbar-fija { justify-content: flex-end; }
+    }
+
+    .controles-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-control-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(247, 239, 227, 0.22);
+      background: rgba(13, 20, 32, 0.82);
+      color: var(--alba);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 180ms var(--ease-out), background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+
+    body[data-estacion-actual="alba"] .btn-control-top {
+      background: rgba(247, 239, 227, 0.94);
+      color: var(--tinta);
+      border-color: rgba(26, 23, 20, 0.22);
+    }
+
+    .btn-control-top:active { transform: scale(0.96); }
+
+    .qr-codigo-pill {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--amarillo);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    /* Botón salvavidas para escenarios de < 30s cuando el semáforo cambia a verde */
+    .btn-cambio-verde {
+      position: fixed;
+      right: 14px;
+      bottom: 16px;
+      z-index: var(--z-topbar);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(31, 203, 122, 0.7);
+      background: rgba(13, 20, 32, 0.92);
+      color: var(--alba);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      transition: transform 200ms var(--ease-out), opacity 260ms var(--ease-out);
+    }
+
+    .btn-cambio-verde:active { transform: scale(0.95); }
+
+    body[data-estacion-actual="alba"] .btn-cambio-verde {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 14px, 0);
+    }
+
+    .punto-pulso-verde {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--verde);
+      box-shadow: 0 0 10px rgba(31, 203, 122, 0.95);
+      flex-shrink: 0;
+    }
+
+    /* Sello editorial de campaña VEN Y VE */
+    .marca-campana {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(247, 239, 227, 0.24);
+      background: rgba(247, 239, 227, 0.07);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--alba);
+      margin-bottom: 12px;
+    }
+
+    .marca-campana span {
+      color: var(--amarillo);
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    /* ========================================================================
+       4. ESTRUCTURA PRINCIPAL (MÓVIL PRIMERO · ENFOQUE LIMPIO)
+       ======================================================================== */
+    main {
+      position: relative;
+      z-index: var(--z-contenido);
+    }
+
+    .estacion {
+      position: relative;
+      min-height: 100svh;
+      padding: 78px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1080px) {
+      .estacion {
+        padding: 96px 48px 80px 180px;
+      }
+      .contenedor {
+        margin-left: 0;
+        max-width: 680px;
+      }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--amarillo);
+    }
+
+    .estacion-verde .kicker { color: var(--verde); }
+    .estacion-alba .kicker { color: var(--tinta-suave); }
+
+    .kicker-luz {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .kicker-luz.rojo { background: var(--rojo); box-shadow: 0 0 10px rgba(229, 55, 42, 0.9); }
+    .kicker-luz.amarillo { background: var(--amarillo); box-shadow: 0 0 10px rgba(245, 196, 56, 0.9); }
+    .kicker-luz.verde { background: var(--verde); box-shadow: 0 0 10px rgba(31, 203, 122, 0.9); }
+
+    .kicker-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.6;
+    }
+
+    html.js-activo [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.985);
+      transition: opacity 480ms var(--ease-out), transform 540ms var(--ease-out);
+    }
+
+    html.js-activo [data-reveal].es-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ========================================================================
+       5. ESTACIÓN 1 · ROJO · PAUSA EN 1 SOLA PANTALLA
+       ======================================================================== */
+    .estacion-rojo {
+      color: var(--alba);
+      justify-content: space-between;
+      padding-top: 84px;
+      padding-bottom: 28px;
+    }
+
+    .rojo-cuerpo {
+      margin: auto 0;
+      padding: 10px 0;
+    }
+
+    /* Banner especial cuando alguien te compartió su luz con una nota personal */
+    .nota-recibida-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(31, 203, 122, 0.16);
+      border: 1.5px solid var(--verde);
+      color: var(--alba);
+      font-size: 0.9rem;
+    }
+
+    .nota-recibida-banner.visible { display: block; }
+    .nota-recibida-banner strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 4px;
+    }
+
+    .titular-rojo {
+      font-size: clamp(3.1rem, 16.5vw, 5.8rem);
+      font-variation-settings: "wdth" 66, "wght" 860;
+      letter-spacing: -0.03em;
+      color: var(--alba);
+      margin-bottom: 14px;
+    }
+
+    .bajada-rojo {
+      font-size: 1.02rem;
+      color: rgba(247, 239, 227, 0.88);
+      margin-bottom: 20px;
+      max-width: 38ch;
+    }
+
+    /* Tarjeta unificada de señal (se reutiliza con la misma estética en Rojo y Verde) */
+    .senal-card {
+      position: relative;
+      padding: 16px 16px 14px;
+      border-radius: 14px;
+      background: rgba(21, 30, 46, 0.84);
+      border: 1px solid rgba(247, 239, 227, 0.14);
+      border-left: 4px solid var(--senal-acento);
+      margin-bottom: 20px;
+      transition: border-left-color 420ms var(--ease-out);
+    }
+
+    .senal-card.en-verde {
+      background: rgba(15, 44, 34, 0.86);
+      border-color: rgba(31, 203, 122, 0.24);
+      border-left-color: var(--sanidad-acento);
+    }
+
+    .senal-card.cambiando .senal-cuerpo {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+
+    .senal-cuerpo {
+      transition: opacity 240ms var(--ease-out), transform 280ms var(--ease-out);
+    }
+
+    .senal-etiqueta-verde {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 8px;
+    }
+
+    .senal-texto {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 4.5vw, 1.38rem);
+      font-variation-settings: "wdth" 88, "wght" 720;
+      line-height: 1.28;
+      color: var(--alba);
+      margin-bottom: 8px;
+    }
+
+    .senal-verso-verde {
+      font-size: 0.9rem;
+      color: rgba(247, 239, 227, 0.84);
+      margin-bottom: 8px;
+    }
+
+    .senal-resaltado {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background-color: var(--senal-acento);
+      color: var(--senal-tinta);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 420ms var(--ease-out), color 420ms var(--ease-out);
+    }
+
+    .senal-resaltado.en-verde {
+      background-color: var(--sanidad-acento);
+      color: var(--sanidad-tinta);
+    }
+
+    .senal-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(247, 239, 227, 0.12);
+    }
+
+    .senal-cita {
+      font-size: 0.78rem;
+      color: rgba(247, 239, 227, 0.8);
+    }
+
+    .senal-controles {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-icono-sutil {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(247, 239, 227, 0.22);
+      background: rgba(247, 239, 227, 0.06);
+      color: var(--alba);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .btn-icono-sutil:hover { border-color: var(--amarillo); }
+    .estacion-verde .btn-icono-sutil:hover { border-color: var(--verde); }
+    .btn-icono-sutil:active { transform: scale(0.95); }
+
+    .senal-barra {
+      width: 100%;
+      height: 2px;
+      background: rgba(247, 239, 227, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .senal-barra-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--senal-acento);
+    }
+
+    .senal-card.en-verde .senal-barra-fill {
+      background: var(--sanidad-acento);
+    }
+
+    .btn-primario-amarillo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: 13px;
+      border: 2px solid var(--amarillo);
+      background: var(--amarillo);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out), filter 200ms var(--ease-out);
+    }
+
+    @media (min-width: 560px) {
+      .btn-primario-amarillo { width: auto; }
+    }
+
+    .btn-primario-amarillo:active { transform: scale(0.97); }
+    .btn-primario-amarillo .flecha { transition: transform 200ms var(--ease-out); }
+    .btn-primario-amarillo:hover .flecha { transform: translateX(4px); }
+
+    .pie-rojo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-top: 14px;
+    }
+
+    .link-discreto {
+      background: none;
+      border: none;
+      padding: 8px 0;
+      min-height: 44px;
+      color: rgba(247, 239, 227, 0.86);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .link-discreto:hover { color: var(--amarillo); }
+
+    /* ========================================================================
+       6. ESTACIÓN 2 · AMARILLO · "¿QUÉ LLEVAS ENCIMA HOY?"
+       ======================================================================== */
+    .estacion-amarillo {
+      color: var(--alba);
+    }
+
+    .titular-amarillo {
+      font-size: clamp(2.1rem, 9vw, 3.7rem);
+      font-variation-settings: "wdth" 92, "wght" 840;
+      color: var(--alba);
+      margin-bottom: 10px;
+    }
+
+    .subtitulo-amarillo {
+      color: rgba(247, 239, 227, 0.86);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .vista-seleccion.oculta { display: none; }
+
+    .grid-emociones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-emociones {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .chip-emocion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 196, 56, 0.28);
+      background: rgba(46, 35, 18, 0.82);
+      color: var(--alba);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .chip-emocion:hover {
+      border-color: var(--amarillo);
+      background: rgba(245, 196, 56, 0.18);
+    }
+
+    .chip-emocion:active { transform: scale(0.96); }
+
+    .chip-punto {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      opacity: 0.72;
+      flex-shrink: 0;
+    }
+
+    .vista-revelacion { display: none; }
+
+    .vista-revelacion.activa {
+      display: block;
+      animation: entrada-enfoque 380ms var(--ease-out);
+    }
+
+    @keyframes entrada-enfoque {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .barra-elegida {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(245, 196, 56, 0.15);
+      border: 1px solid rgba(245, 196, 56, 0.42);
+      margin-bottom: 18px;
+    }
+
+    .barra-elegida-texto { font-size: 0.86rem; color: var(--alba); }
+    .barra-elegida-texto strong { color: var(--amarillo); }
+
+    .btn-cambiar-emocion {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(247, 239, 227, 0.34);
+      background: rgba(13, 20, 32, 0.4);
+      color: var(--alba);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .resp-revelacion-label {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 10px;
+    }
+
+    .resp-frase {
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 5.2vw, 1.88rem);
+      font-variation-settings: "wdth" 96, "wght" 780;
+      line-height: 1.15;
+      color: var(--alba);
+      margin-bottom: 10px;
+    }
+
+    .resp-puente {
+      font-size: 0.94rem;
+      color: rgba(247, 239, 227, 0.88);
+      margin-bottom: 12px;
+    }
+
+    .bloque-versiculo {
+      border-left: 3px solid var(--amarillo);
+      padding: 9px 0 9px 13px;
+      margin: 0 0 14px;
+      background: rgba(245, 196, 56, 0.09);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .bloque-versiculo p { color: var(--alba); font-size: 0.92rem; margin-bottom: 3px; }
+    .bloque-versiculo cite { font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--amarillo); }
+
+    /* Botón táctil: Mantén presionado para cambiar de Amarillo a Luz Verde */
+    .soltar-caja {
+      margin: 12px 0 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(13, 20, 32, 0.56);
+      border: 1.5px solid rgba(245, 196, 56, 0.38);
+      text-align: center;
+      transition: background-color 420ms var(--ease-out), border-color 420ms var(--ease-out), transform 280ms var(--ease-out);
+    }
+
+    .soltar-caja.presionando {
+      border-color: var(--verde);
+      background: rgba(31, 203, 122, 0.15);
+      transform: scale(0.99);
+    }
+
+    .soltar-caja.liberado {
+      border-color: var(--verde);
+      background: rgba(31, 203, 122, 0.24);
+    }
+
+    .soltar-sub {
+      font-size: 0.84rem;
+      color: rgba(247, 239, 227, 0.86);
+      margin-bottom: 12px;
+    }
+
+    .btn-soltar {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 58px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--amarillo);
+      background: var(--amarillo);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      overflow: hidden;
+      transition: transform 180ms var(--ease-out), background-color 320ms var(--ease-out), border-color 320ms var(--ease-out);
+    }
+
+    .btn-soltar.presionando { transform: scale(0.97); border-color: var(--verde); }
+    .btn-soltar.liberado { background: var(--verde); border-color: var(--verde); }
+
+    .soltar-fill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      background: var(--verde);
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .soltar-anillo {
+      position: relative;
+      z-index: 1;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      transform: rotate(-90deg);
+    }
+
+    .soltar-anillo-base { fill: none; stroke: rgba(26, 23, 20, 0.22); stroke-width: 3; }
+    .soltar-anillo-progreso {
+      fill: none;
+      stroke: var(--tinta);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 75.4;
+      stroke-dashoffset: 75.4;
+    }
+
+    .soltar-label { position: relative; z-index: 1; }
+
+    .fila-herramientas-ambar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-herramienta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 239, 227, 0.24);
+      background: rgba(247, 239, 227, 0.06);
+      color: var(--alba);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .pill-herramienta:hover { border-color: var(--amarillo); }
+    .pill-herramienta:active { transform: scale(0.96); }
+
+    /* ========================================================================
+       7. ESTACIÓN 3 · VERDE · MISMO ESTILO NOCTURNO LUMINOSO EN VERDE ESMERALDA
+       ======================================================================== */
+    .estacion-verde {
+      color: var(--alba);
+      padding-top: 84px;
+      padding-bottom: 56px;
+    }
+
+    .intercambio-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(31, 203, 122, 0.14);
+      border: 1.5px solid rgba(31, 203, 122, 0.45);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .intercambio-antes {
+      color: rgba(247, 239, 227, 0.65);
+      text-decoration: line-through;
+      text-decoration-color: var(--amarillo);
+      text-decoration-thickness: 2px;
+    }
+
+    .intercambio-despues {
+      color: var(--verde);
+    }
+
+    .titular-sanidad {
+      font-size: clamp(2.15rem, 9.2vw, 3.8rem);
+      font-variation-settings: "wdth" 106, "wght" 860;
+      color: var(--alba);
+      margin-bottom: 12px;
+    }
+
+    .bajada-sanidad {
+      font-size: 1rem;
+      color: rgba(247, 239, 227, 0.88);
+      margin-bottom: 20px;
+    }
+
+    /* Ancla central Juan 14:6 sobre verde nocturno */
+    .ancla-camino {
+      padding: 18px 16px;
+      border-radius: 14px;
+      background: rgba(7, 28, 21, 0.88);
+      border: 1.5px solid rgba(31, 203, 122, 0.45);
+      border-left: 5px solid var(--verde);
+      margin-bottom: 20px;
+    }
+
+    .ancla-camino-label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 6px;
+    }
+
+    .ancla-camino-verso {
+      font-family: var(--font-display);
+      font-size: clamp(1.26rem, 5.2vw, 1.64rem);
+      font-variation-settings: "wdth" 108, "wght" 820;
+      line-height: 1.18;
+      color: var(--alba);
+      margin-bottom: 8px;
+    }
+
+    .ancla-camino-nota {
+      font-size: 0.9rem;
+      color: rgba(247, 239, 227, 0.86);
+    }
+
+    /* Bloque de Movimiento Viral #VenYVe (ubicado al final, después de la invitación) */
+    .movimiento-venyve {
+      margin-top: 28px;
+      padding: 22px 18px;
+      border-radius: 18px;
+      background: var(--noche);
+      color: var(--alba);
+      border: 2px solid var(--tinta);
+    }
+
+    .movimiento-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 8px;
+    }
+
+    .movimiento-titulo {
+      font-size: clamp(1.5rem, 6.4vw, 2.1rem);
+      font-variation-settings: "wdth" 106, "wght" 860;
+      color: var(--alba);
+      margin-bottom: 8px;
+    }
+
+    .movimiento-sub {
+      font-size: 0.92rem;
+      color: rgba(247, 239, 227, 0.86);
+      margin-bottom: 16px;
+    }
+
+    .cielo-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+      scrollbar-width: none;
+    }
+    .cielo-strip::-webkit-scrollbar { display: none; }
+
+    .orb-luz {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(31, 203, 122, 0.45);
+      background: rgba(31, 203, 122, 0.16);
+      color: var(--alba);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 200ms var(--ease-out), background-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+
+    .orb-luz::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--verde);
+      box-shadow: 0 0 12px rgba(31, 203, 122, 0.9);
+    }
+
+    .orb-luz.amarilla::after {
+      background: var(--amarillo);
+      box-shadow: 0 0 12px rgba(245, 196, 56, 0.9);
+    }
+
+    .orb-luz[aria-pressed="true"] {
+      transform: scale(1.16);
+      background: rgba(31, 203, 122, 0.34);
+      border-color: var(--alba);
+    }
+
+    .cielo-nota-activa {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(247, 239, 227, 0.14);
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--alba);
+    }
+
+    .cielo-nota-autor {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--amarillo);
+      font-weight: 700;
+    }
+
+    .cielo-acciones {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 520px) {
+      .cielo-acciones { grid-template-columns: 1fr 1fr; }
+    }
+
+    .btn-verde-oscuro {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--verde);
+      background: var(--verde);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .btn-verde-oscuro:active { transform: scale(0.96); }
+
+    .btn-verde-borde {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(247, 239, 227, 0.32);
+      background: rgba(247, 239, 227, 0.08);
+      color: var(--alba);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 160ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .btn-verde-borde:hover { border-color: var(--amarillo); }
+    .btn-verde-borde:active { transform: scale(0.96); }
+
+    .paso-fe-banner {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(247, 239, 227, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .paso-fe-banner span {
+      font-size: 0.86rem;
+      color: rgba(247, 239, 227, 0.88);
+    }
+
+    .btn-paso-fe-pill {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--amarillo);
+      background: var(--amarillo);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-ir-alba {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: 13px;
+      border: 2px solid var(--alba);
+      background: var(--alba);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .btn-ir-alba:active { transform: scale(0.97); }
+
+    /* ========================================================================
+       8. ESTACIÓN 4 · ALBA (FONDO BEIGE CÁLIDO) · INVITACIÓN DE AMOR A IECA
+       ======================================================================== */
+    .estacion-alba {
+      background-color: var(--alba);
+      color: var(--tinta);
+      border-top: 5px solid var(--verde);
+      padding-top: 72px;
+      padding-bottom: 56px;
+      justify-content: flex-start;
+    }
+
+    .invitacion-amor-box {
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: var(--alba-superficie);
+      border: 1.5px solid rgba(26, 23, 20, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .casa-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .escudo-ieca {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 3px;
+      box-shadow: 0 6px 18px rgba(26, 23, 20, 0.12);
+      flex-shrink: 0;
+    }
+
+    .titular-alba {
+      font-size: clamp(1.7rem, 7.2vw, 2.5rem);
+      font-variation-settings: "wdth" 114, "wght" 860;
+      color: var(--tinta);
+      margin-bottom: 6px;
+    }
+
+    .bajada-alba { color: var(--tinta-suave); font-size: 0.94rem; }
+
+    .carta-amor-texto {
+      font-size: 0.96rem;
+      color: var(--tinta);
+      line-height: 1.54;
+      margin-bottom: 12px;
+    }
+
+    .estado-proxima {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 23, 20, 0.16);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--tinta);
+    }
+
+    .punto-verde {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--verde);
+      border: 1.5px solid var(--tinta);
+      flex-shrink: 0;
+    }
+
+    .garantias-linea {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--tinta);
+      padding: 12px 0;
+      border-top: 1px solid rgba(26, 23, 20, 0.12);
+      border-bottom: 1px solid rgba(26, 23, 20, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .garantias-linea span::before {
+      content: "✓ ";
+      color: var(--verde-oscuro);
+      font-weight: 900;
+    }
+
+    .bloque-planificar {
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid var(--tinta);
+      margin-bottom: 22px;
+    }
+
+    .etiqueta-grupo {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      margin: 14px 0 8px;
+    }
+
+    .etiqueta-grupo:first-of-type { margin-top: 6px; }
+
+    .grupo-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .grupo-chips.dos-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .chip-alba {
+      min-height: 48px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(26, 23, 20, 0.28);
+      background: var(--alba);
+      color: var(--tinta);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .chip-alba:active { transform: scale(0.96); }
+    .chip-alba[aria-pressed="true"] {
+      background: var(--tinta);
+      border-color: var(--tinta);
+      color: var(--alba);
+    }
+
+    .resumen-eleccion {
+      margin: 16px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--alba);
+      font-size: 0.88rem;
+      color: var(--tinta);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .resumen-eleccion.pulso { animation: pulso-pase 360ms var(--ease-out); }
+
+    @keyframes pulso-pase {
+      0% { background-color: rgba(31, 203, 122, 0.25); }
+      100% { background-color: var(--alba); }
+    }
+
+    .acciones-principales-alba {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-verde {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--tinta);
+      background: var(--verde);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .btn-verde:active { transform: scale(0.97); }
+
+    .btn-secundario-alba {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(26, 23, 20, 0.26);
+      background: var(--alba);
+      color: var(--tinta);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .btn-secundario-alba:active { transform: scale(0.97); }
+
+    .fila-rutas {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* ========================================================================
+       9. ACORDEÓN COMPACTO "EXPLORAR MÁS" (SOLO 1 SECCIÓN ABIERTA A LA VEZ)
+       ======================================================================== */
+    .bloque-explorar { margin-top: 8px; }
+
+    .explorar-titulo {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      margin-bottom: 10px;
+    }
+
+    .acordeon-lista { display: grid; gap: 9px; }
+
+    .acordeon-item {
+      border-radius: 14px;
+      border: 1.5px solid rgba(26, 23, 20, 0.18);
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .acordeon-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      min-height: 54px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--tinta);
+      list-style: none;
+    }
+
+    .acordeon-item summary::-webkit-details-marker { display: none; }
+
+    .acordeon-signo {
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: transform 220ms var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .acordeon-item[open] .acordeon-signo { transform: rotate(45deg); }
+
+    .acordeon-cuerpo {
+      padding: 0 16px 16px;
+      border-top: 1px solid rgba(26, 23, 20, 0.1);
+      color: var(--tinta);
+      font-size: 0.92rem;
+    }
+
+    .lista-dudas { margin: 12px 0 16px; display: grid; gap: 10px; }
+    .duda-par { padding-bottom: 9px; border-bottom: 1px solid rgba(26, 23, 20, 0.09); }
+    .duda-par dt { font-family: var(--font-display); font-weight: 700; font-size: 0.94rem; color: var(--tinta); }
+    .duda-par dd { margin: 2px 0 0; color: var(--tinta-suave); font-size: 0.89rem; }
+
+    .linea-tiempo { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .linea-tiempo li {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--alba);
+      font-size: 0.88rem;
+    }
+    .linea-minuto { font-family: var(--font-display); font-weight: 800; font-size: 0.78rem; }
+
+    .pilares-botones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .btn-pilar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(26, 23, 20, 0.2);
+      background: var(--alba);
+      color: var(--tinta);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-pilar[aria-pressed="true"] {
+      background: var(--tinta);
+      color: var(--alba);
+      border-color: var(--tinta);
+    }
+
+    .pilar-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    .pilar-detalle {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--alba);
+      border-left: 4px solid #D92027;
+      margin-bottom: 14px;
+    }
+
+    .pilar-detalle h4 { font-size: 1rem; margin-bottom: 4px; }
+    .pilar-detalle p { font-size: 0.88rem; color: var(--tinta-suave); margin-bottom: 4px; }
+
+    .grid-lugar { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    @media (min-width: 560px) { .grid-lugar { grid-template-columns: 1fr 1fr; } }
+
+    .marco-foto {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(26, 23, 20, 0.16);
+      background: var(--alba);
+    }
+
+    .marco-visual {
+      aspect-ratio: 16 / 10;
+      background: #E8DAC5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marco-visual img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .marco-visual img.cargada { display: block; }
+
+    .marco-pie {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .label-subir-foto {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--tinta);
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .input-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+
+    .filtros-agenda { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+
+    .btn-filtro {
+      min-height: 38px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(26, 23, 20, 0.22);
+      background: var(--alba);
+      color: var(--tinta);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-filtro[aria-pressed="true"] { background: var(--tinta); color: var(--alba); border-color: var(--tinta); }
+
+    .tabla-wrap { width: 100%; overflow-x: auto; }
+    .tabla-horarios { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .tabla-horarios th, .tabla-horarios td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(26, 23, 20, 0.12); }
+    .tabla-horarios th { font-family: var(--font-display); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-suave); }
+    .fila-proxima td { background: rgba(31, 203, 122, 0.18); font-weight: 700; }
+
+    .badge-proxima {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--verde);
+      color: var(--tinta);
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .herramientas-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+    @media (min-width: 520px) { .herramientas-grid { grid-template-columns: 1fr 1fr; } }
+
+    .puente-lista { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .puente-lista li { padding: 9px 11px; border-radius: 9px; background: var(--alba); border-left: 3px solid var(--verde-oscuro); font-size: 0.88rem; }
+    .puente-lista strong { display: block; font-family: var(--font-display); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-suave); }
+
+    /* Redes sociales destacadas: visibles desde la invitación y en el cierre */
+    .redes-destacadas {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(26, 23, 20, 0.14);
+    }
+
+    .redes-destacadas-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      margin-bottom: 9px;
+    }
+
+    .redes-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .red-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(26, 23, 20, 0.22);
+      background: #FFFFFF;
+      color: var(--tinta);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      transition: transform 180ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+
+    .red-pill:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: var(--tinta);
+      box-shadow: 0 6px 14px rgba(26, 23, 20, 0.09);
+    }
+
+    .red-pill:active { transform: scale(0.96); }
+
+    .red-icono {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .red-icono.yt { background: #E5372A; color: #FFFFFF; }
+    .red-icono.ig { background: #1A1714; color: #F5C438; }
+    .red-icono.fb { background: #1C3D99; color: #FFFFFF; }
+    .red-icono.wa { background: #138F54; color: #FFFFFF; }
+
+    .redes-lista { display: grid; gap: 9px; margin-top: 12px; }
+
+    .link-red {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(26, 23, 20, 0.2);
+      background: var(--alba);
+      color: var(--tinta);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 160ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+    }
+
+    .link-red:hover {
+      border-color: var(--tinta);
+      background: #FFFFFF;
+    }
+
+    .link-red:active { transform: scale(0.98); }
+
+    .link-red-izq {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .link-red-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .link-red-meta small {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--tinta-suave);
+    }
+
+    /* ========================================================================
+       10. CIERRE LUMINOSO: JUAN 1:46 ("VEN Y VE.") + TE ESPERAMOS CON AMOR
+       ======================================================================== */
+    .cierre-alba {
+      background-color: var(--alba);
+      color: var(--tinta);
+      padding: 28px 20px 76px;
+    }
+
+    @media (min-width: 1080px) {
+      .cierre-alba { padding: 36px 48px 88px 180px; }
+    }
+
+    .cierre-escenario {
+      position: relative;
+      padding: 28px 20px 24px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 2px solid var(--tinta);
+      box-shadow: 0 18px 40px rgba(26, 23, 20, 0.08);
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .cierre-escenario { padding: 34px 30px 28px; }
+    }
+
+    /* Halo cálido sutil de amanecer en la esquina superior derecha */
+    .cierre-escenario::before {
+      content: "";
+      position: absolute;
+      top: -64px;
+      right: -54px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 166, 58, 0.24) 0%, rgba(31, 203, 122, 0.12) 48%, rgba(255, 255, 255, 0) 74%);
+      pointer-events: none;
+    }
+
+    .verso-venyve-bloque {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 22px;
+      border-bottom: 1.5px solid rgba(26, 23, 20, 0.12);
+      margin-bottom: 22px;
+    }
+
+    .verso-venyve-cita-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--alba);
+      border: 1px solid rgba(26, 23, 20, 0.16);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      margin-bottom: 14px;
+    }
+
+    .verso-venyve-texto {
+      font-family: var(--font-body);
+      font-size: clamp(1.06rem, 4vw, 1.28rem);
+      line-height: 1.55;
+      color: var(--tinta-suave);
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    .verso-venyve-linea-final {
+      display: block;
+      margin-top: 12px;
+    }
+
+    /* Resaltado fluido y constante con cambio de color suave SOLO en "Ven y ve." */
+    .ven-y-ve-resaltado {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 10.5vw, 3.6rem);
+      font-variation-settings: "wdth" 122, "wght" 900;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--tinta);
+      padding: 6px 16px 8px;
+      border-radius: 14px;
+      border: 2px solid var(--tinta);
+      background-color: #1FCB7A;
+      box-shadow: 0 10px 26px rgba(31, 203, 122, 0.28);
+      animation: ciclo-venyve-color 9s ease-in-out infinite;
+      will-change: background-color, box-shadow;
+    }
+
+    @keyframes ciclo-venyve-color {
+      0%, 100% {
+        background-color: #1FCB7A;
+        box-shadow: 0 10px 26px rgba(31, 203, 122, 0.3);
+      }
+      25% {
+        background-color: #F5C438;
+        box-shadow: 0 10px 26px rgba(245, 196, 56, 0.34);
+      }
+      50% {
+        background-color: #F4A63A;
+        box-shadow: 0 10px 26px rgba(244, 166, 58, 0.34);
+      }
+      75% {
+        background-color: #5FE3A6;
+        box-shadow: 0 10px 26px rgba(95, 227, 166, 0.3);
+      }
+    }
+
+    .cierre-pastores-card {
+      position: relative;
+      z-index: 1;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: var(--alba);
+      border: 1.5px solid rgba(26, 23, 20, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .cierre-pastores-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .firma-svg { width: 152px; height: 48px; display: block; }
+
+    .firma-trazo {
+      fill: none;
+      stroke: var(--tinta);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 0;
+    }
+
+    html.js-activo .firma-trazo { stroke-dashoffset: 420; transition: stroke-dashoffset 1300ms var(--ease-out); }
+    html.js-activo .es-visible .firma-trazo { stroke-dashoffset: 0; }
+
+    .cierre-amor-titulo {
+      font-family: var(--font-display);
+      font-size: clamp(1.38rem, 5.6vw, 1.85rem);
+      font-variation-settings: "wdth" 110, "wght" 860;
+      color: var(--tinta);
+      margin-bottom: 6px;
+    }
+
+    .cierre-amor-texto {
+      font-size: 0.93rem;
+      color: var(--tinta-suave);
+      margin-bottom: 12px;
+    }
+
+    .cierre-pastores-firma {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--tinta);
+      margin-bottom: 12px;
+    }
+
+    .cierre-contacto-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--tinta);
+      color: var(--tinta);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out);
+    }
+
+    .cierre-contacto-chip:hover { background: var(--verde); }
+    .cierre-contacto-chip:active { transform: scale(0.96); }
+
+    .cierre-redes-titulo {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      margin-bottom: 10px;
+    }
+
+    .cierre-redes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 560px) {
+      .cierre-redes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .cierre-red-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(26, 23, 20, 0.2);
+      background: var(--alba);
+      color: var(--tinta);
+      text-decoration: none;
+      transition: transform 180ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+    }
+
+    .cierre-red-card:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: var(--tinta);
+      background: #FFFFFF;
+    }
+
+    .cierre-red-card:active { transform: scale(0.97); }
+
+    .cierre-red-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .cierre-red-info strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      line-height: 1.15;
+    }
+
+    .cierre-red-info span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--tinta-suave);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cierre-datos {
+      font-size: 0.84rem;
+      color: var(--tinta-suave);
+      display: grid;
+      gap: 4px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(26, 23, 20, 0.12);
+    }
+
+    /* ========================================================================
+       11. MODALES (<dialog>) Y TOAST
+       ======================================================================== */
+    dialog.modal-alba {
+      width: min(94vw, 480px);
+      max-height: 88svh;
+      overflow-y: auto;
+      border: 2px solid var(--tinta);
+      border-radius: 18px;
+      background: var(--alba);
+      color: var(--tinta);
+      padding: 20px 18px;
+      box-shadow: 0 24px 60px rgba(13, 20, 32, 0.45);
+    }
+
+    dialog.modal-alba::backdrop {
+      background: rgba(13, 20, 32, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 { font-size: 1.22rem; color: var(--tinta); }
+
+    .btn-cerrar-modal {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(26, 23, 20, 0.25);
+      background: #FFFFFF;
+      color: var(--tinta);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .respiro-escena { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; }
+
+    .respiro-circulo {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      border: 3px solid var(--tinta);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0 16px;
+      transform: scale(0.88);
+      transition: transform 3.8s ease-in-out, background-color 800ms var(--ease-out);
+    }
+
+    .respiro-circulo.inhala { transform: scale(1.14); background: var(--amarillo); }
+    .respiro-circulo.sosten { transform: scale(1.14); background: var(--verde); }
+    .respiro-circulo.exhala { transform: scale(0.86); background: var(--alba-superficie); }
+
+    .respiro-fase { font-family: var(--font-display); font-weight: 800; font-size: 0.88rem; }
+    .respiro-segundos { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; }
+
+    .campo-modal { display: grid; gap: 5px; margin-bottom: 12px; }
+    .campo-modal label { font-weight: 700; font-size: 0.86rem; }
+
+    .campo-modal input,
+    .campo-modal select,
+    .campo-modal textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(26, 23, 20, 0.28);
+      background: #FFFFFF;
+      color: var(--tinta);
+    }
+
+    .pasos-fe-lista {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pasos-fe-lista li {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border-left: 4px solid var(--verde);
+      font-size: 0.9rem;
+    }
+
+    .pasos-fe-lista strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--verde-oscuro);
+      margin-bottom: 3px;
+    }
+
+    .tarjeta-impresa-preview {
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--noche);
+      color: var(--alba);
+      border-left: 4px solid var(--rojo);
+    }
+
+    .canvas-preview {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(26, 23, 20, 0.2);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .simulador-historia {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--noche);
+      color: var(--alba);
+      margin-bottom: 14px;
+    }
+
+    .historia-progreso {
+      height: 4px;
+      background: rgba(247, 239, 227, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .historia-progreso-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amarillo);
+      transition: width 180ms linear;
+    }
+
+    .toast-estado {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translate3d(-50%, 120%, 0);
+      opacity: 0;
+      z-index: var(--z-toast);
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--tinta);
+      color: var(--alba);
+      border: 1.5px solid var(--verde);
+      font-size: 0.86rem;
+      font-weight: 700;
+      max-width: 90vw;
+      text-align: center;
+      pointer-events: none;
+      transition: transform 260ms var(--ease-out), opacity 260ms var(--ease-out);
+    }
+
+    .toast-estado.visible {
+      transform: translate3d(-50%, 0, 0);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      html.js-activo [data-reveal] { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+
+<body data-estacion-actual="rojo">
+  <a href="#estacion-rojo" class="skip-link">Ir al contenido principal</a>
+
+  <!-- Barra de progreso del amanecer -->
+  <div class="barra-progreso" aria-hidden="true">
+    <div class="barra-progreso-fill" id="barra-progreso-fill"></div>
+  </div>
+
+  <!-- Flash radial suave al soltar la carga hacia la Luz Verde -->
+  <div class="flash-verde" id="flash-verde" aria-hidden="true"></div>
+
+  <!-- Luz del semáforo viajera: Rojo -> Amarillo -> Verde -> Sol del alba -->
+  <div class="capa-sol" aria-hidden="true">
+    <div class="sol-disco" id="sol-disco"></div>
+  </div>
+
+  <!-- Barra superior limpia: Semáforo completo (4 pasos) + Sol y QR -->
+  <header class="topbar-fija">
+    <nav class="nav-semaforo" aria-label="Estaciones del recorrido">
+      <a class="nav-punto" href="#estacion-rojo" data-estacion="rojo" aria-current="step" aria-label="Estación 1: Rojo, Pausa">
+        <span class="nav-circulo" aria-hidden="true"></span>
+        <span class="nav-etiqueta">01 Rojo</span>
+      </a>
+      <a class="nav-punto" href="#estacion-amarillo" data-estacion="amarillo" aria-label="Estación 2: Amarillo, Pregunta">
+        <span class="nav-circulo" aria-hidden="true"></span>
+        <span class="nav-etiqueta">02 Amarillo</span>
+      </a>
+      <a class="nav-punto" href="#estacion-verde" data-estacion="verde" aria-label="Estación 3: Verde, Sanidad">
+        <span class="nav-circulo" aria-hidden="true"></span>
+        <span class="nav-etiqueta">03 Verde</span>
+      </a>
+      <a class="nav-punto" href="#estacion-alba" data-estacion="alba" aria-label="Estación 4: Alba, Invitación">
+        <span class="nav-circulo" aria-hidden="true"></span>
+        <span class="nav-etiqueta">04 Alba</span>
+      </a>
+    </nav>
+
+    <div class="controles-top">
+      <button type="button" class="btn-control-top" id="btn-modo-sol" aria-pressed="false" title="Contraste para sol fuerte">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"></path>
+        </svg>
+        <span>Sol</span>
+      </button>
+      <button type="button" class="btn-control-top" id="btn-qr-panel" aria-haspopup="dialog">
+        <span class="qr-codigo-pill" id="qr-badge-codigo">Q/01</span>
+        <span id="qr-badge-nombre">Semáforo</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         ESTACIÓN 1 · ROJO · PAUSA EN 1 SOLA PANTALLA
+         ====================================================================== -->
+    <section class="estacion estacion-rojo" id="estacion-rojo" aria-labelledby="titular-rojo">
+      <div class="contenedor rojo-cuerpo">
+        <div class="marca-campana">
+          VEN Y VE <span>· Juan 1:46</span>
+        </div>
+
+        <!-- Nota personal cuando alguien te envió VEN Y VE con mensaje -->
+        <div class="nota-recibida-banner" id="nota-recibida-banner" role="status">
+          <strong>Alguien pensó en ti hoy · VEN Y VE</strong>
+          <span id="nota-recibida-texto"></span>
+        </div>
+
+        <h1 class="titular-rojo" id="titular-rojo">Estás en rojo.</h1>
+        <p class="bajada-rojo" id="bajada-rojo">
+          Por fin algo te hizo parar. Danos 40 segundos.
+        </p>
+
+        <!-- 12 señales de amanecer con resaltado dinámico -->
+        <div class="senal-card" id="senal-card" aria-live="polite">
+          <div class="senal-cuerpo">
+            <p class="senal-texto" id="senal-texto">
+              ¿Sabes que tenemos <span class="senal-resaltado">un amigo en común</span> que conoce tu nombre y hoy te busca con paz?
+            </p>
+          </div>
+          <div class="senal-barra" aria-hidden="true">
+            <div class="senal-barra-fill" id="senal-barra-fill"></div>
+          </div>
+          <div class="senal-pie">
+            <span class="senal-cita" id="senal-cita">01/12 · Juan 15:15</span>
+            <div class="senal-controles">
+              <button type="button" class="btn-icono-sutil" id="btn-otra-senal" aria-label="Ver otra señal">Otra señal ↻</button>
+              <button type="button" class="btn-icono-sutil" id="btn-compartir-senal" aria-label="Compartir esta señal">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#estacion-amarillo" class="btn-primario-amarillo" id="btn-ir-amarillo">
+          <span id="cta-rojo-texto">¿Quién es? · 40 segundos</span>
+          <svg class="flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="contenedor pie-rojo">
+        <button type="button" class="link-discreto" id="btn-guardar-despues">
+          ¿Vas manejando? Guárdalo para después
+        </button>
+        <button type="button" class="link-discreto" id="btn-ir-info">
+          Más info
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 2 · AMARILLO · LUZ AMARILLA · "¿QUÉ LLEVAS ENCIMA HOY?"
+         ====================================================================== -->
+    <section class="estacion estacion-amarillo" id="estacion-amarillo" aria-labelledby="titular-amarillo">
+      <div class="contenedor">
+        <div class="kicker" data-reveal>
+          <span class="kicker-luz amarillo" aria-hidden="true"></span>
+          <span>02 / 04 · Luz amarilla · VEN Y VE</span>
+        </div>
+
+        <!-- VISTA 2A: Solo pregunta + 12 emociones -->
+        <div class="vista-seleccion" id="vista-seleccion">
+          <h2 class="titular-amarillo" id="titular-amarillo" data-reveal>¿Qué llevas encima hoy?</h2>
+          <p class="subtitulo-amarillo" data-reveal>
+            Un toque. Sin formularios ni juicios.
+          </p>
+          <div class="grid-emociones" id="grid-emociones" role="group" aria-label="Elige cómo te sientes hoy" data-reveal></div>
+        </div>
+
+        <!-- VISTA 2B: Revelación ultraconcisa (optimizada para <60 s en móvil) -->
+        <div class="vista-revelacion" id="vista-revelacion" aria-live="polite">
+          <div class="barra-elegida">
+            <span class="barra-elegida-texto">Elegiste: <strong id="resp-emocion-tag">Cansancio</strong></span>
+            <button type="button" class="btn-cambiar-emocion" id="btn-cambiar-emocion">Cambiar</button>
+          </div>
+
+          <div class="resp-revelacion-label">Nuestro amigo en común es Jesús</div>
+          <h3 class="resp-frase" id="resp-frase"></h3>
+          <p class="resp-puente" id="resp-puente"></p>
+
+          <blockquote class="bloque-versiculo">
+            <p id="resp-versiculo"></p>
+            <cite id="resp-cita"></cite>
+          </blockquote>
+
+          <!-- Momento táctil: Mantén presionado 1.4 s para soltar y encender la Luz Verde -->
+          <div class="soltar-caja" id="soltar-caja">
+            <p class="soltar-sub" id="soltar-sub">
+              Mantén presionado 1 segundo para soltar esto hoy y encender la luz verde.
+            </p>
+            <button type="button" class="btn-soltar" id="btn-soltar" aria-describedby="soltar-sub">
+              <span class="soltar-fill" id="soltar-fill" aria-hidden="true"></span>
+              <svg class="soltar-anillo" viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="soltar-anillo-base" cx="16" cy="16" r="12"></circle>
+                <circle class="soltar-anillo-progreso" id="soltar-anillo-progreso" cx="16" cy="16" r="12"></circle>
+              </svg>
+              <span class="soltar-label" id="soltar-label">Mantén presionado para soltar</span>
+            </button>
+          </div>
+
+          <div class="fila-herramientas-ambar">
+            <a href="#estacion-verde" class="pill-herramienta" id="btn-ir-verde" style="text-decoration:none; border-color:var(--verde); color:var(--verde);">Ir a luz verde →</a>
+            <button type="button" class="pill-herramienta" id="btn-respiro-ambar">Respiro 15 s</button>
+            <button type="button" class="pill-herramienta" id="btn-historia-modal">Historia 10 s</button>
+            <button type="button" class="pill-herramienta" id="btn-oracion-ambar">Pedir oración</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 3 · VERDE · MISMO ESTILO NOCTURNO LUMINOSO EN VERDE ESMERALDA
+         (LIMPIA Y PURA: SOLO SANIDAD + JUAN 14:6, SIN PÓSTER NI MURO)
+         ====================================================================== -->
+    <section class="estacion estacion-verde" id="estacion-verde" aria-labelledby="titular-sanidad">
+      <div class="contenedor">
+        <div class="kicker" data-reveal>
+          <span class="kicker-luz verde" aria-hidden="true"></span>
+          <span>03 / 04 · Luz verde · VEN Y VE</span>
+        </div>
+
+        <!-- Intercambio simbólico personalizado según lo que eligió -->
+        <div class="intercambio-pill" data-reveal>
+          <span class="intercambio-antes" id="intercambio-antes">Cansancio</span>
+          <span aria-hidden="true">→</span>
+          <span class="intercambio-despues" id="intercambio-despues">Descanso real</span>
+        </div>
+
+        <h2 class="titular-sanidad" id="titular-sanidad" data-reveal>
+          Dios puede sanar todo lo que hoy llevas encima.
+        </h2>
+        <p class="bajada-sanidad" data-reveal>
+          Ninguna herida, culpa ni noche es demasiado grande para su amor. Esto es lo que Dios promete sanar hoy:
+        </p>
+
+        <!-- 10 señales de sanidad en el mismo estilo editorial que Rojo y Amarillo -->
+        <div class="senal-card en-verde" id="sanidad-card" aria-live="polite" data-reveal>
+          <div class="senal-cuerpo">
+            <span class="senal-etiqueta-verde" id="sanidad-etiqueta">Sanidad · Cansancio</span>
+            <p class="senal-texto" id="sanidad-texto">
+              Lo que hoy te agota por dentro, <span class="senal-resaltado en-verde">Dios lo cambia por descanso real</span> para tu alma.
+            </p>
+            <p class="senal-verso-verde" id="sanidad-verso">
+              "Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar."
+            </p>
+          </div>
+          <div class="senal-barra" aria-hidden="true">
+            <div class="senal-barra-fill" id="sanidad-barra-fill"></div>
+          </div>
+          <div class="senal-pie">
+            <span class="senal-cita" id="sanidad-cita">01/10 · Mateo 11:28 · RV 1909</span>
+            <div class="senal-controles">
+              <button type="button" class="btn-icono-sutil" id="btn-otra-sanidad">Otra promesa ↻</button>
+              <button type="button" class="btn-icono-sutil" id="btn-compartir-sanidad">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ancla central: Jesús es el camino, la verdad y la vida -->
+        <div class="ancla-camino" data-reveal>
+          <div class="ancla-camino-label">Jesús · Juan 14:6</div>
+          <p class="ancla-camino-verso">
+            "Yo soy el camino, y la verdad, y la vida."
+          </p>
+          <p class="ancla-camino-nota">
+            No es religión fría ni requisitos imposibles. Es Jesús caminando contigo, sanando lo que duele y dándote vida nueva por puro amor.
+          </p>
+        </div>
+
+        <a href="#estacion-alba" class="btn-ir-alba" id="btn-ir-alba" data-reveal>
+          <span>Ven y ve · Conoce nuestra invitación</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 4 · ALBA (FONDO BEIGE) · INVITACIÓN DE AMOR A IECA LA ALBORADA
+         ====================================================================== -->
+    <section class="estacion estacion-alba" id="estacion-alba" aria-labelledby="titular-alba">
+      <div class="contenedor">
+        <div class="kicker" data-reveal>
+          <span>04 / 04 · VEN Y VE · Amanecer en La Alborada</span>
+        </div>
+
+        <!-- Invitación llena de amor con el escudo oficial de IECA -->
+        <div class="invitacion-amor-box" data-reveal>
+          <div class="casa-header">
+            <div class="escudo-ieca" aria-label="Escudo IECA La Alborada">
+              <svg viewBox="0 0 200 200" width="62" height="62" role="img" aria-label="Escudo oficial IECA">
+                <defs>
+                  <path id="arco-sup-ieca" d="M 24,100 A 76,76 0 1,1 176,100" />
+                  <path id="arco-inf-ieca" d="M 176,104 A 76,76 0 0,1 24,104" />
+                </defs>
+                <circle cx="100" cy="100" r="97" fill="#FFFFFF" stroke="#1A1714" stroke-width="2.5" />
+                <path d="M 97,29 A 71,71 0 0,0 29,97 L 97,97 Z" fill="#D92027" />
+                <path d="M 103,29 A 71,71 0 0,1 171,97 L 103,97 Z" fill="#1C3D99" />
+                <path d="M 29,103 A 71,71 0 0,0 97,171 L 97,103 Z" fill="#F2D21B" />
+                <path d="M 171,103 A 71,71 0 0,1 103,171 L 103,103 Z" fill="#6A2386" />
+                <path d="M 55,44 h10 v14 h14 v10 h-14 v22 h-10 v-22 h-14 v-10 h14 z" fill="#FFFFFF" />
+                <path d="M 124,48 h32 l-4,18 c-2,8 -7,12 -12,13 v10 h10 v5 h-20 v-5 h10 v-10 c-5,-1 -10,-5 -12,-13 z" fill="#FFFFFF" />
+                <path d="M 46,138 c12,-2 16,-14 26,-16 c-3,9 3,13 10,14 c-8,6 -10,16 -24,18 c-6,0 -11,-5 -12,-16 z" fill="#FFFFFF" />
+                <path d="M 122,150 l5,-20 l10,10 l7,-14 l7,14 l10,-10 l5,20 z" fill="#FFFFFF" />
+                <circle cx="100" cy="100" r="39" fill="#F5F5F5" stroke="#FFFFFF" stroke-width="4" />
+                <text x="100" y="109" text-anchor="middle" font-family="Anybody, sans-serif" font-weight="900" font-size="25" fill="#23201E">IECA</text>
+                <text font-family="Atkinson Hyperlegible, sans-serif" font-size="8" font-weight="700" fill="#1A1714">
+                  <textPath href="#arco-sup-ieca" startOffset="50%" text-anchor="middle">IGLESIA DEL EVANGELIO CUADRANGULAR LA ALBORADA</textPath>
+                </text>
+                <text font-family="Atkinson Hyperlegible, sans-serif" font-size="8.2" font-weight="700" fill="#1A1714">
+                  <textPath href="#arco-inf-ieca" startOffset="50%" text-anchor="middle">CUMPLIENDO LA GRAN COMISIÓN</textPath>
+                </text>
+              </svg>
+            </div>
+            <div>
+              <h2 class="titular-alba" id="titular-alba">Aquí te recibimos con amor, tal como eres.</h2>
+              <p class="bajada-alba">IECA "La Alborada" · Av. Isidro Ayora, 9.ª etapa.</p>
+            </div>
+          </div>
+
+          <p class="carta-amor-texto">
+            No tienes que arreglar tu vida primero ni fingir que todo está perfecto. Queremos abrazarte como familia, orar contigo y caminar juntos en el amor de Jesús. <strong>Esta casa tiene las puertas abiertas para ti.</strong>
+          </p>
+
+          <div class="estado-proxima">
+            <span class="punto-verde" aria-hidden="true"></span>
+            <span id="proxima-reunion-texto">Próxima: Domingos 08:00 y 11:00</span>
+          </div>
+
+          <!-- Redes sociales visibles directamente en la invitación -->
+          <div class="redes-destacadas">
+            <span class="redes-destacadas-label">Míranos primero en nuestras redes oficiales</span>
+            <div class="redes-pills-grid">
+              <a class="red-pill" href="https://www.youtube.com/@iecatv" target="_blank" rel="noopener noreferrer" aria-label="YouTube oficial de IECA">
+                <span class="red-icono yt" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                </span>
+                <span>YouTube</span>
+              </a>
+              <a class="red-pill" href="https://www.instagram.com/iecaecuador/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de IECA">
+                <span class="red-icono ig" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                </span>
+                <span>Instagram</span>
+              </a>
+              <a class="red-pill" href="https://www.facebook.com/iglesiacuadrangularlaalborada" target="_blank" rel="noopener noreferrer" aria-label="Facebook oficial de IECA La Alborada">
+                <span class="red-icono fb" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </span>
+                <span>Facebook</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="garantias-linea" data-reveal>
+          <span>Ven como estás</span>
+          <span>Nadie te pide dinero</span>
+          <span>Solo amor, cero juicios</span>
+        </div>
+
+        <!-- Planificador rápido en 2–3 toques -->
+        <div class="bloque-planificar" data-reveal>
+          <div class="etiqueta-grupo">1 · Elige tu domingo</div>
+          <div class="grupo-chips" id="chips-domingos" role="group" aria-label="Elegir fecha del domingo"></div>
+
+          <div class="etiqueta-grupo">2 · Elige tu horario</div>
+          <div class="grupo-chips dos-col" id="chips-servicios" role="group" aria-label="Elegir horario dominical">
+            <button type="button" class="chip-alba" data-hora="08:00" aria-pressed="true">08:00 · 1.er servicio</button>
+            <button type="button" class="chip-alba" data-hora="11:00" aria-pressed="false">11:00 · 2.do servicio</button>
+          </div>
+
+          <div class="resumen-eleccion" id="resumen-eleccion">
+            <strong id="pase-domingo">Próximo domingo</strong>
+            <span id="pase-hora">08:00 · Av. Isidro Ayora</span>
+          </div>
+
+          <div class="acciones-principales-alba">
+            <button type="button" class="btn-verde" id="btn-ics">Guardar en mi calendario</button>
+            <a href="#" class="btn-verde" id="link-whatsapp" target="_blank" rel="noopener noreferrer">Avisar que voy por WhatsApp</a>
+          </div>
+
+          <div class="fila-rutas">
+            <a href="#" class="btn-secundario-alba" id="link-maps" target="_blank" rel="noopener noreferrer">Maps</a>
+            <a href="#" class="btn-secundario-alba" id="link-waze" target="_blank" rel="noopener noreferrer">Waze</a>
+            <button type="button" class="btn-secundario-alba" id="btn-invitar-amigo">Invitar</button>
+          </div>
+        </div>
+
+        <!-- Menú compacto desplegable (solo 1 abierto a la vez) -->
+        <div class="bloque-explorar" id="seccion-te-interesa" data-reveal>
+          <div class="explorar-titulo">¿Te interesa saber más antes de venir?</div>
+
+          <div class="acordeon-lista" id="acordeon-lista">
+            <details class="acordeon-item" id="det-dudas">
+              <summary>
+                <span>Así es un domingo aquí (dudas y 90 min)</span>
+                <span class="acordeon-signo" aria-hidden="true">+</span>
+              </summary>
+              <div class="acordeon-cuerpo">
+                <dl class="lista-dudas">
+                  <div class="duda-par">
+                    <dt>¿Tengo que ir formal?</dt>
+                    <dd>No. Ven cómodo, tal como estás.</dd>
+                  </div>
+                  <div class="duda-par">
+                    <dt>¿Me van a pedir dinero?</dt>
+                    <dd>A ti, no. Eres nuestro invitado.</dd>
+                  </div>
+                  <div class="duda-par">
+                    <dt>¿Y mis hijos?</dt>
+                    <dd>Son bienvenidos. Hay espacio para niños el domingo, IECA Teens (sábado 16:30) y Generación IECA (sábado 18:30).</dd>
+                  </div>
+                  <div class="duda-par">
+                    <dt>¿Dónde me parqueo y cuánto dura?</dt>
+                    <dd>Contamos con parqueo y apoyo en la Av. Isidro Ayora. El servicio dura 90 minutos puntuales.</dd>
+                  </div>
+                </dl>
+                <ol class="linea-tiempo">
+                  <li><span class="linea-minuto">Min 00–10</span><span>Llegas con calma y te sientas donde prefieras.</span></li>
+                  <li><span class="linea-minuto">Min 10–35</span><span>Música en vivo. Puedes cantar o solo escuchar.</span></li>
+                  <li><span class="linea-minuto">Min 35–75</span><span>Mensaje práctico de la Biblia para la vida diaria.</span></li>
+                  <li><span class="linea-minuto">Min 75–90</span><span>Oración final opcional y cierre puntual.</span></li>
+                </ol>
+              </div>
+            </details>
+
+            <details class="acordeon-item" id="det-casa">
+              <summary>
+                <span>Conoce IECA: escudo, fachada y comunidad</span>
+                <span class="acordeon-signo" aria-hidden="true">+</span>
+              </summary>
+              <div class="acordeon-cuerpo">
+                <p style="margin-top:12px; color:var(--tinta-suave);">
+                  Toca cada color de nuestro escudo para ver lo que creemos sobre Jesús:
+                </p>
+                <div class="pilares-botones" id="pilares-botones" role="group" aria-label="4 colores de IECA">
+                  <button type="button" class="btn-pilar" data-pilar="salvador" aria-pressed="true"><span class="pilar-dot" style="background:#D92027;"></span>La Cruz</button>
+                  <button type="button" class="btn-pilar" data-pilar="sanador" aria-pressed="false"><span class="pilar-dot" style="background:#1C3D99;"></span>La Copa</button>
+                  <button type="button" class="btn-pilar" data-pilar="bautizador" aria-pressed="false"><span class="pilar-dot" style="background:#E5B900;"></span>La Paloma</button>
+                  <button type="button" class="btn-pilar" data-pilar="rey" aria-pressed="false"><span class="pilar-dot" style="background:#6A2386;"></span>La Corona</button>
+                </div>
+                <div class="pilar-detalle" id="pilar-detalle" aria-live="polite">
+                  <h4 id="pilar-titulo">Jesús, quien te rescata y te da un nuevo comienzo</h4>
+                  <p id="pilar-desc">El rojo de la cruz nos recuerda que no tienes que arreglar tu pasado para acercarte a Dios.</p>
+                  <small id="pilar-cita" style="font-weight:700;">Romanos 5:8 · RV 1909</small>
+                </div>
+
+                <div class="grid-lugar">
+                  <div class="marco-foto">
+                    <div class="marco-visual">
+                      <img id="img-foto-fachada" alt="Fachada de IECA La Alborada">
+                      <svg id="placeholder-fachada" viewBox="0 0 360 220" width="100%" height="100%" role="img" aria-label="Referencia fachada IECA">
+                        <rect width="360" height="220" fill="#E8DCC8" />
+                        <polygon points="30,115 180,52 330,115" fill="#C9B8A0" stroke="#1A1714" stroke-width="2" />
+                        <rect x="42" y="115" width="276" height="75" fill="#F7EFE3" stroke="#1A1714" stroke-width="2" />
+                        <rect x="42" y="156" width="276" height="12" fill="#D95D4E" />
+                        <text x="180" y="142" text-anchor="middle" font-family="Anybody, sans-serif" font-size="11" font-weight="800" fill="#1C3D99">IECA "LA ALBORADA"</text>
+                        <rect x="0" y="190" width="360" height="30" fill="#3B3530" />
+                      </svg>
+                    </div>
+                    <div class="marco-pie">
+                      <span><strong>Fachada</strong></span>
+                      <label class="label-subir-foto">
+                        Montar foto
+                        <input type="file" accept="image/*" class="input-oculto" id="input-foto-fachada">
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="marco-foto">
+                    <div class="marco-visual">
+                      <img id="img-foto-interior" alt="Comunidad IECA La Alborada">
+                      <svg id="placeholder-interior" viewBox="0 0 360 220" width="100%" height="100%" role="img" aria-label="Referencia auditorio IECA">
+                        <rect width="360" height="220" fill="#EDE1CE" />
+                        <circle cx="180" cy="86" r="26" fill="#F4A63A" opacity="0.35" />
+                        <circle cx="180" cy="86" r="14" fill="#1FCB7A" opacity="0.7" />
+                        <text x="180" y="140" text-anchor="middle" font-family="Anybody, sans-serif" font-size="13" font-weight="800" fill="#1A1714">Familia La Alborada</text>
+                        <text x="180" y="164" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#433A32">Pr. Daniel Montoya y Pra. Alexandra Salazar</text>
+                      </svg>
+                    </div>
+                    <div class="marco-pie">
+                      <span><strong>Interior</strong></span>
+                      <label class="label-subir-foto">
+                        Montar foto
+                        <input type="file" accept="image/*" class="input-oculto" id="input-foto-interior">
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="acordeon-item" id="det-horarios">
+              <summary>
+                <span>Horarios de la semana (Jueves a Domingo)</span>
+                <span class="acordeon-signo" aria-hidden="true">+</span>
+              </summary>
+              <div class="acordeon-cuerpo">
+                <div class="filtros-agenda" id="filtros-agenda" role="group" aria-label="Filtrar reuniones">
+                  <button type="button" class="btn-filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+                  <button type="button" class="btn-filtro" data-filtro="domingo" aria-pressed="false">Domingo</button>
+                  <button type="button" class="btn-filtro" data-filtro="jovenes" aria-pressed="false">Teens / Jóvenes</button>
+                  <button type="button" class="btn-filtro" data-filtro="oracion" aria-pressed="false">Oración</button>
+                </div>
+                <div class="tabla-wrap">
+                  <table class="tabla-horarios">
+                    <thead>
+                      <tr>
+                        <th scope="col">Día</th>
+                        <th scope="col">Reunión</th>
+                        <th scope="col">Hora</th>
+                        <th scope="col">Grupo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-horarios"></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <details class="acordeon-item" id="det-herramientas">
+              <summary>
+                <span>Pausa de paz, oración y pasos para esta semana</span>
+                <span class="acordeon-signo" aria-hidden="true">+</span>
+              </summary>
+              <div class="acordeon-cuerpo">
+                <div class="herramientas-grid">
+                  <button type="button" class="btn-secundario-alba" id="btn-respiro-verde">Respiro de paz (15 s)</button>
+                  <button type="button" class="btn-secundario-alba" id="btn-oracion-verde">Enviar motivo de oración</button>
+                  <button type="button" class="btn-secundario-alba" id="btn-paso-verde">Empezar con Jesús hoy</button>
+                  <button type="button" class="btn-secundario-alba" id="btn-tarjeta-verde">Póster 9:16 (#VenYVe)</button>
+                </div>
+                <ol class="puente-lista" id="puente-lista"></ol>
+              </div>
+            </details>
+
+            <details class="acordeon-item" id="det-redes">
+              <summary>
+                <span>Mirar primero, sin compromiso (Redes y WhatsApp)</span>
+                <span class="acordeon-signo" aria-hidden="true">+</span>
+              </summary>
+              <div class="acordeon-cuerpo">
+                <div class="redes-lista">
+                  <a class="link-red" href="https://www.youtube.com/@iecatv" target="_blank" rel="noopener noreferrer">
+                    <span class="link-red-izq">
+                      <span class="red-icono yt" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                      </span>
+                      <span class="link-red-meta"><strong>YouTube · @iecatv</strong><small>Últimos mensajes y transmisiones en vivo</small></span>
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-red" href="https://www.instagram.com/iecaecuador/" target="_blank" rel="noopener noreferrer">
+                    <span class="link-red-izq">
+                      <span class="red-icono ig" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                      </span>
+                      <span class="link-red-meta"><strong>Instagram · @iecaecuador</strong><small>Fotos reales, jóvenes y comunidad semanal</small></span>
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-red" href="https://www.facebook.com/iglesiacuadrangularlaalborada" target="_blank" rel="noopener noreferrer">
+                    <span class="link-red-izq">
+                      <span class="red-icono fb" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                      </span>
+                      <span class="link-red-meta"><strong>Facebook · IECA La Alborada</strong><small>Eventos, avisos y familia de la iglesia</small></span>
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-red" href="https://wa.me/593997972532?text=Hola%20IECA%20La%20Alborada%2C%20les%20escribo%20desde%20la%20p%C3%A1gina%20Ven%20y%20ve." target="_blank" rel="noopener noreferrer">
+                    <span class="link-red-izq">
+                      <span class="red-icono wa" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                      </span>
+                      <span class="link-red-meta"><strong>WhatsApp · +593 99 797 2532</strong><small>Escríbenos directamente si tienes dudas</small></span>
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-red" href="#" id="link-gcal" target="_blank" rel="noopener noreferrer">
+                    <span>Agregar mi domingo a Google Calendar</span><span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             BLOQUE FINAL DE IMPACTO Y TENDENCIA: MOVIMIENTO #VENYVE (HAZ COMO FELIPE)
+             Ubicado al final, fuera de la estación Luz Verde
+             ================================================================== -->
+        <div class="movimiento-venyve" id="movimiento-venyve" data-reveal>
+          <div class="movimiento-kicker">Movimiento #VenYVe · Juan 1:46</div>
+          <h3 class="movimiento-titulo">Haz como Felipe: pásale "Ven y ve" a 1 persona hoy.</h3>
+          <p class="movimiento-sub">
+            Cuando alguien dudó de Jesús, Felipe no discutió: solo le dijo <strong>"Ven y ve."</strong> Comparte tu póster en Estados o envía una invitación con su nombre.
+          </p>
+
+          <div class="cielo-strip" id="cielo-luces-strip" role="group" aria-label="Notas de esperanza en Guayaquil"></div>
+          <div class="cielo-nota-activa" aria-live="polite">
+            <span id="luz-mensaje-activo">"Si hoy te detuviste en rojo, respira: mañana sale el sol y Dios sigue contigo."</span>
+            <span class="cielo-nota-autor" id="luz-autor-activo">#VenYVe · La Alborada</span>
+          </div>
+
+          <div class="cielo-acciones">
+            <button type="button" class="btn-verde-oscuro" id="btn-historia-916-final">Crear mi Póster 9:16 (#VenYVe)</button>
+            <button type="button" class="btn-verde-borde" id="btn-pasa-luz-final">Enviar "Ven y ve" a alguien</button>
+          </div>
+
+          <div class="paso-fe-banner">
+            <span>¿Algo tocó tu corazón hoy y quieres empezar con Jesús?</span>
+            <button type="button" class="btn-paso-fe-pill" id="btn-paso-fe-final">Hoy quiero empezar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CIERRE LUMINOSO: JUAN 1:46 COMPLETO ("VEN Y VE.") + TE ESPERAMOS CON AMOR
+         ====================================================================== -->
+    <footer class="cierre-alba">
+      <div class="contenedor" data-reveal>
+        <div class="cierre-escenario">
+          <!-- Versículo completo con resaltado animado en color suave SOLO en "Ven y ve." -->
+          <div class="verso-venyve-bloque">
+            <span class="verso-venyve-cita-top">Juan 1:46 · Reina-Valera 1909</span>
+            <p class="verso-venyve-texto">
+              "Y díjole Natanael: ¿De Nazaret puede haber algo de bueno? Dícele Felipe:
+              <span class="verso-venyve-linea-final">
+                <strong class="ven-y-ve-resaltado">Ven y ve.</strong>"
+              </span>
+            </p>
+          </div>
+
+          <!-- Bloque pastoral "Te esperamos con amor" mejorado -->
+          <div class="cierre-pastores-card">
+            <div class="cierre-pastores-top">
+              <svg class="firma-svg" viewBox="0 0 220 70" aria-hidden="true">
+                <path class="firma-trazo" d="M 16,48 C 22,18 46,12 46,34 C 46,52 24,56 18,48 M 56,42 C 62,32 72,34 68,44 C 65,50 75,48 82,36 C 85,30 88,48 94,46 C 102,42 110,20 112,18 C 110,32 108,46 116,46 C 126,46 136,34 142,38 C 146,40 142,48 152,46 C 164,44 182,36 202,38" />
+              </svg>
+              <span class="estado-proxima">
+                <span class="punto-verde" aria-hidden="true"></span>
+                <span>Puertas abiertas · La Alborada</span>
+              </span>
+            </div>
+
+            <h3 class="cierre-amor-titulo">Te esperamos con amor.</h3>
+            <p class="cierre-amor-texto">
+              No llegas como un extraño: llegas a una casa donde queremos escucharte, orar contigo y caminar juntos en el amor de Jesús.
+            </p>
+            <p class="cierre-pastores-firma">
+              Pr. Daniel Montoya y Pra. Alexandra Salazar
+            </p>
+
+            <a class="cierre-contacto-chip" href="https://wa.me/593997972532?text=Hola%20IECA%20La%20Alborada%2C%20vi%20la%20p%C3%A1gina%20Ven%20y%20ve%20y%20quisiera%20conversar%20con%20ustedes." target="_blank" rel="noopener noreferrer">
+              <span class="red-icono wa" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+              <span>WhatsApp Iglesia: +593 99 797 2532</span>
+            </a>
+          </div>
+
+          <!-- Tarjetas visibles de redes sociales oficiales -->
+          <div class="cierre-redes-titulo">Síguenos y mira nuestros mensajes</div>
+          <div class="cierre-redes-grid">
+            <a class="cierre-red-card" href="https://www.youtube.com/@iecatv" target="_blank" rel="noopener noreferrer">
+              <span class="cierre-red-info">
+                <span class="red-icono yt" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                </span>
+                <span><strong>YouTube</strong><span>@iecatv</span></span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="cierre-red-card" href="https://www.instagram.com/iecaecuador/" target="_blank" rel="noopener noreferrer">
+              <span class="cierre-red-info">
+                <span class="red-icono ig" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                </span>
+                <span><strong>Instagram</strong><span>@iecaecuador</span></span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="cierre-red-card" href="https://www.facebook.com/iglesiacuadrangularlaalborada" target="_blank" rel="noopener noreferrer">
+              <span class="cierre-red-info">
+                <span class="red-icono fb" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </span>
+                <span><strong>Facebook</strong><span>IECA La Alborada</span></span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="cierre-datos">
+            <span><strong>IECA "La Alborada"</strong> · Av. Isidro Ayora, 9.ª etapa, Guayaquil</span>
+            <span>Domingos 08:00 y 11:00 · Sábados 16:30 (Teens) y 18:30 (Jóvenes)</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       MODALES COMPLETOS Y VERIFICADOS (<dialog>)
+       ======================================================================== -->
+
+  <!-- Modal QR -->
+  <dialog class="modal-alba" id="dialog-qr" aria-labelledby="titulo-modal-qr">
+    <div class="modal-header">
+      <h3 id="titulo-modal-qr">Rutas QR (Carro y Alrededores)</h3>
+      <button type="button" class="btn-cerrar-modal" data-cerrar-dialog aria-label="Cerrar">✕</button>
+    </div>
+    <div class="grupo-chips dos-col" id="qr-rutas-lista"></div>
+    <div class="tarjeta-impresa-preview">
+      <div style="font-family:var(--font-display); font-size:0.72rem; color:var(--amarillo); text-transform:uppercase;">
+        Texto impreso (<span id="tarjeta-impresa-codigo">Q/01</span>)
+      </div>
+      <p id="tarjeta-impresa-texto" style="margin-top:6px; font-weight:700; font-size:0.96rem;"></p>
+    </div>
+  </dialog>
+
+  <!-- Modal Respiro 15s -->
+  <dialog class="modal-alba" id="dialog-respiro" aria-labelledby="titulo-modal-respiro">
+    <div class="modal-header">
+      <h3 id="titulo-modal-respiro">Respiro de paz · 15 s</h3>
+      <button type="button" class="btn-cerrar-modal" data-cerrar-dialog aria-label="Cerrar">✕</button>
+    </div>
+    <div class="respiro-escena">
+      <div class="respiro-circulo" id="respiro-circulo">
+        <span class="respiro-fase" id="respiro-fase">Listo</span>
+        <span class="respiro-segundos" id="respiro-segundos">15s</span>
+      </div>
+      <p id="respiro-oracion" style="font-style:italic; font-size:0.94rem; margin-bottom:16px;"></p>
+      <button type="button" class="btn-verde" id="btn-iniciar-respiro">Iniciar pausa (15 s)</button>
+    </div>
+  </dialog>
+
+  <!-- Modal Historia 10s en silencio -->
+  <dialog class="modal-alba" id="dialog-historia" aria-labelledby="titulo-modal-historia">
+    <div class="modal-header">
+      <h3 id="titulo-modal-historia">Historia breve en silencio</h3>
+      <button type="button" class="btn-cerrar-modal" data-cerrar-dialog aria-label="Cerrar">✕</button>
+    </div>
+    <div class="simulador-historia">
+      <div style="font-size:0.76rem; color:var(--amarillo); margin-bottom:8px;" id="historia-autor">Guayaquil</div>
+      <p id="subtitulo-texto" style="min-height:66px; font-weight:700; font-size:1rem;"></p>
+      <div class="historia-progreso"><div class="historia-progreso-fill" id="subtitulo-barra"></div></div>
+    </div>
+    <button type="button" class="btn-verde" id="btn-reproducir-historia">Leer historia (10 s)</button>
+  </dialog>
+
+  <!-- Modal Pedido de oración (COMPLETO) -->
+  <dialog class="modal-alba" id="dialog-oracion" aria-labelledby="titulo-modal-oracion">
+    <div class="modal-header">
+      <h3 id="titulo-modal-oracion">¿Oramos por ti hoy?</h3>
+      <button type="button" class="btn-cerrar-modal" data-cerrar-dialog aria-label="Cerrar">✕</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--tinta-suave); margin-bottom:12px;">
+      No guardamos datos en la web. Puedes enviarlo con tu nombre o de forma anónima.
+    </p>
+    <div class="campo-modal">
+      <label for="oracion-categoria">Área</label>
+      <select id="oracion-categoria">
+        <option value="Paz y descanso">Paz y descanso en mi mente</option>
+        <option value="Familia y hogar">Mi familia y mi hogar</option>
+        <option value="Salud y sanidad">Salud y sanidad</option>
+        <option value="Trabajo y finanzas">Trabajo y provisión</option>
+        <option value="Dirección">Dirección para una decisión</option>
+      </select>
+    </div>
+    <div class="campo-modal">
+      <label for="oracion-texto">Cuéntanos brevemente (opcional)</label>
+      <textarea id="oracion-texto" rows="3" placeholder="Ej. Pido paz para mi semana y sanidad para mi familia..."></textarea>
+    </div>
+    <div class="campo-modal">
+      <label for="oracion-nombre">Tu nombre (opcional)</label>
+      <input type="text" id="oracion-nombre" placeholder="Déjalo vacío si prefieres anónimo">
+    </div>
+    <div style="display:grid; gap:8px;">
+      <button type="button" class="btn-verde" id="btn-enviar-oracion-wa">Enviar por WhatsApp</button>
+      <button type="button" class="btn-secundario-alba" id="btn-copiar-oracion">Copiar pedido</button>
+    </div>
+  </dialog>
+
+  <!-- Modal Primer Paso con Jesús (COMPLETO) -->
+  <dialog class="modal-alba" id="dialog-primer-paso" aria-labelledby="titulo-modal-paso">
+    <div class="modal-header">
+      <h3 id="titulo-modal-paso">Tu primer paso con Jesús hoy</h3>
+      <button type="button" class="btn-cerrar-modal" data-cerrar-dialog aria-label="Cerrar">✕</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--tinta-suave); margin-bottom:12px;">
+      No necesitas palabras complicadas ni estar perfecto. Empieza hoy mismo en 30 segundos:
+    </p>
+    <ol class="pasos-fe-lista">
+      <li>
+        <strong>1 · Háblale con sinceridad</strong>
+        "Jesús, hoy reconozco que te necesito. Traigo delante de ti todo lo que me pesa."
+      </li>
+      <li>
+        <strong>2 · Recibe su perdón y sanidad</strong>
+        "Creo que eres el camino, la verdad y la vida. Recibo tu amor y tu paz hoy."
+      </li>
+      <li>
+        <strong>3 · No camines solo</strong>
+        "Ven y ve" este domingo en IECA La Alborada (08:00 u 11:00). Queremos acompañarte.
+      </li>
+    </ol>
+    <div style="display:grid; gap:8px;">
+      <button type="button" class="btn-verde" id="btn-avisar-paso-wa">Contarnos por WhatsApp</button>
+      <button type="button" class="btn-secundario-alba" id="btn-copiar-pasos">Guardar estos 3 pasos</button>
+    </div>
+  </dialog>
+
+  <!-- Modal Póster Viral 9:16 (#VenYVe) -->
+  <dialog class="modal-alba" id="dialog-tarjeta" aria-labelledby="titulo-modal-tarjeta">
+    <div class="modal-header">
+      <h3 id="titulo-modal-tarjeta">Póster 9:16 · #VenYVe</h3>
+      <button type="button" class="btn-cerrar-modal" data-cerrar-dialog aria-label="Cerrar">✕</button>
+    </div>
+    <canvas class="canvas-preview" id="canvas-tarjeta" width="720" height="1280"></canvas>
+    <div style="display:grid; gap:8px;">
+      <button type="button" class="btn-verde" id="btn-descargar-png">Descargar Historia (.png)</button>
+      <button type="button" class="btn-secundario-alba" id="btn-compartir-png">Copiar texto para Estado</button>
+    </div>
+  </dialog>
+
+  <!-- Modal Haz como Felipe: Enviar "Ven y ve" a alguien -->
+  <dialog class="modal-alba" id="dialog-pasa-luz" aria-labelledby="titulo-modal-luz">
+    <div class="modal-header">
+      <h3 id="titulo-modal-luz">Envía "Ven y ve" a alguien hoy</h3>
+      <button type="button" class="btn-cerrar-modal" data-cerrar-dialog aria-label="Cerrar">✕</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--tinta-suave); margin-bottom:12px;">
+      Creamos un enlace único con su nombre para que reciba una palabra exacta de Jesús y la invitación <strong>Ven y ve</strong>.
+    </p>
+    <div class="campo-modal">
+      <label for="luz-emocion">¿Qué está necesitando hoy?</label>
+      <select id="luz-emocion">
+        <option value="cansancio">Descanso (está muy cansado/a)</option>
+        <option value="ansiedad">Paz (tiene mucha ansiedad)</option>
+        <option value="soledad">Compañía (se siente solo/a)</option>
+        <option value="corazon">Sanidad (tiene el corazón herido)</option>
+        <option value="miedo">Valentía (tiene miedo al futuro)</option>
+        <option value="duelo">Consuelo (está en un duelo)</option>
+        <option value="curiosidad">Una invitación sincera: Ven y ve</option>
+      </select>
+    </div>
+    <div class="campo-modal">
+      <label for="luz-nombre">¿Para quién es? (opcional)</label>
+      <input type="text" id="luz-nombre" maxlength="24" placeholder="Ej. Mamá, Andrés, o déjalo vacío">
+    </div>
+    <div class="campo-modal">
+      <label for="luz-nota-personal">Tu mensaje breve (opcional)</label>
+      <input type="text" id="luz-nota-personal" maxlength="110" placeholder="Ej. Pensé en ti hoy, tómate 40 segundos para ver esto.">
+    </div>
+    <div style="display:grid; gap:8px;">
+      <button type="button" class="btn-verde" id="btn-enviar-luz-wa">Enviar "Ven y ve" por WhatsApp</button>
+      <button type="button" class="btn-secundario-alba" id="btn-copiar-luz-link">Copiar enlace personalizado</button>
+    </div>
+  </dialog>
+
+  <!-- Salvavidas vial para escenarios de < 30 segundos cuando cambia el semáforo -->
+  <button type="button" class="btn-cambio-verde" id="btn-cambio-verde" aria-label="¿Cambió el semáforo a verde? Guardar mi lugar para seguir después">
+    <span class="punto-pulso-verde" aria-hidden="true"></span>
+    <span>¿Cambió a verde? Guardar</span>
+  </button>
+
+  <div class="toast-estado" id="toast-estado" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Helper seguro para enlazar eventos sin romper la ejecución si un nodo cambia */
+      function on(id, evento, fn) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(evento, fn);
+      }
+
+      /* ======================================================================
+         1. DATOS DE IECA LA ALBORADA (GUAYAQUIL)
+         ====================================================================== */
+      const IGLESIA = {
+        nombreCorto: 'IECA "La Alborada"',
+        nombreCompleto: 'Iglesia del Evangelio Cuadrangular "La Alborada" (IECA)',
+        direccion: "Ciudadela La Alborada, 9.ª etapa, Av. Isidro Ayora, Guayaquil, Ecuador",
+        coordenadas: { lat: -2.13423, lng: -79.89523 },
+        duracionMinutos: 90,
+        whatsappNumero: "593997972532", // Número oficial IECA La Alborada (+593 99 797 2532)
+        agendaSemanal: [
+          { dia: "Jueves", diaIndex: 4, nombre: "Culto de oración (mañana)", horaInicio: "10:00", horario: "10:00", grupo: "General", categoria: "oracion" },
+          { dia: "Jueves", diaIndex: 4, nombre: "Culto de oración (tarde)", horaInicio: "15:00", horario: "15:00", grupo: "General", categoria: "oracion" },
+          { dia: "Viernes", diaIndex: 5, nombre: "Culto de clamor", horaInicio: "19:30", horario: "19:30", grupo: "General", categoria: "oracion" },
+          { dia: "Sábado", diaIndex: 6, nombre: "IECA Teens", horaInicio: "16:30", horario: "16:30 - 18:00", grupo: "Adolescentes", categoria: "jovenes" },
+          { dia: "Sábado", diaIndex: 6, nombre: "Generación IECA", horaInicio: "18:30", horario: "18:30 - 20:00", grupo: "Jóvenes", categoria: "jovenes" },
+          { dia: "Domingo", diaIndex: 0, nombre: "Servicio dominical (1.er servicio)", horaInicio: "08:00", horario: "08:00", grupo: "Familia", categoria: "domingo" },
+          { dia: "Domingo", diaIndex: 0, nombre: "Servicio dominical (2.do servicio)", horaInicio: "11:00", horario: "11:00", grupo: "Familia", categoria: "domingo" }
+        ]
+      };
+
+      const QR_LUGARES = {
+        semaforo: {
+          slug: "semaforo", codigo: "Q/01", nombreCorto: "Semáforo",
+          etiquetaLugar: "el semáforo",
+          titular: "Estás en rojo.",
+          bajada: "Por fin algo te hizo parar. Danos 40 segundos.",
+          ctaTexto: "¿Quién es? · 40 segundos",
+          textoGuardar: "¿Vas manejando? Guárdalo para después",
+          fraseImpresa: "¿Te tocó rojo? Escanea. Tenemos un amigo en común."
+        },
+        alrededores: {
+          slug: "alrededores", codigo: "Q/02", nombreCorto: "Alrededores",
+          etiquetaLugar: "La Alborada · Alrededores",
+          titular: "Te detuviste.",
+          bajada: "Casi nadie frena en medio del día. Danos 40 segundos.",
+          ctaTexto: "¿Quién es? · 40 segundos",
+          textoGuardar: "¿Vas con prisa? Guárdalo para después",
+          fraseImpresa: "Tenemos un amigo en común aquí en La Alborada. Escanea."
+        },
+        parada: {
+          slug: "parada", codigo: "Q/03", nombreCorto: "Parada / Local",
+          etiquetaLugar: "Av. Isidro Ayora · Parada",
+          titular: "Alguien preguntó por ti.",
+          bajada: "Mientras esperas, tómate 40 segundos.",
+          ctaTexto: "Ver de qué se trata",
+          textoGuardar: "Guardar para leer luego",
+          fraseImpresa: "Mientras esperas, escanea 40 segundos."
+        },
+        jovenes: {
+          slug: "jovenes", codigo: "Q/04", nombreCorto: "Jóvenes",
+          etiquetaLugar: "IECA Teens y Generación IECA",
+          titular: "¿Todo bien de verdad?",
+          bajada: "Sin filtros ni poses. Tómate 40 segundos.",
+          ctaTexto: "Quiero leer esto",
+          textoGuardar: "Guardar para ver luego",
+          fraseImpresa: "Sin filtros ni discursos largos. Escanea Ven y ve."
+        },
+        venyve: {
+          slug: "venyve", codigo: "V&V", nombreCorto: "Ven y ve",
+          etiquetaLugar: "Campaña VEN Y VE · Guayaquil",
+          titular: "Ven y ve.",
+          bajada: "Alguien que te aprecia pensó en ti hoy. Tómate 40 segundos.",
+          ctaTexto: "Abrir mi mensaje · 40 s",
+          textoGuardar: "Guardar para leer con calma",
+          fraseImpresa: "Alguien pensó en ti hoy. Escanea Ven y ve."
+        },
+        defecto: {
+          slug: "defecto", codigo: "Q/00", nombreCorto: "Directo",
+          etiquetaLugar: "La Alborada · Guayaquil",
+          titular: "Para un momento.",
+          bajada: "Esto es para ti, aunque hoy no lo buscabas.",
+          ctaTexto: "Tengo 40 segundos",
+          textoGuardar: "Guardar enlace para después",
+          fraseImpresa: "Para un momento. Escanea Ven y ve."
+        }
+      };
+
+      const SENALES_ALBA = [
+        { antes: "¿Sabes que tenemos ", resaltado: "un amigo en común", despues: " que te conoce por tu nombre y hoy te busca con paz?", cita: "Juan 15:15", color: "#F5C438", tinta: "#1A1714" },
+        { antes: "¿Sabes que ", resaltado: "la noche más larga termina", despues: " y cada mañana trae una nueva oportunidad?", cita: "Lamentaciones 3:22-23", color: "#1FCB7A", tinta: "#1A1714" },
+        { antes: "¿Sabes que ", resaltado: "no tienes que cargar todo solo", despues: " y hay alguien listo para darte descanso real?", cita: "Mateo 11:28", color: "#F7EFE3", tinta: "#1A1714" },
+        { antes: "¿Sabes que ", resaltado: "una sola luz vence cualquier oscuridad", despues: " sin importar lo pesado de esta semana?", cita: "Juan 1:5", color: "#F5C438", tinta: "#1A1714" },
+        { antes: "¿Sabes que existe una paz ", resaltado: "más grande que el ruido de tu cabeza", despues: "?", cita: "Filipenses 4:7", color: "#4CD897", tinta: "#1A1714" },
+        { antes: "¿Sabes que Dios tiene ", resaltado: "pensamientos de paz y un futuro lleno de esperanza", despues: " para ti?", cita: "Jeremías 29:11", color: "#F7EFE3", tinta: "#1A1714" },
+        { antes: "¿Sabes que en la alborada ", resaltado: "llega la alegría después de las lágrimas", despues: "?", cita: "Salmo 30:5", color: "#F5C438", tinta: "#1A1714" },
+        { antes: "¿Sabes que hay ", resaltado: "una puerta abierta para ti", despues: " donde nadie te va a señalar ni juzgar?", cita: "Romanos 8:1", color: "#1FCB7A", tinta: "#1A1714" },
+        { antes: "¿Sabes que Dios sabe abrir ", resaltado: "un camino nuevo donde hoy solo ves muro", despues: "?", cita: "Isaías 43:19", color: "#F4A63A", tinta: "#1A1714" },
+        { antes: "¿Sabes que cuando te quedas sin fuerzas ", resaltado: "puedes volver a levantar vuelo", despues: "?", cita: "Isaías 40:31", color: "#4CD897", tinta: "#1A1714" },
+        { antes: "¿Sabes que nunca estuviste invisible y ", resaltado: "caminas acompañado hoy mismo", despues: "?", cita: "Isaías 41:10", color: "#F7EFE3", tinta: "#1A1714" },
+        { antes: "¿Sabes que un encuentro real con Jesús ", resaltado: "se prueba viniendo y viendo", despues: ", no discutiendo?", cita: "Juan 1:46", color: "#1FCB7A", tinta: "#1A1714" }
+      ];
+
+      const SENALES_SANIDAD = [
+        { carga: "Sanidad · Cansancio", antes: "Lo que hoy te agota por dentro, ", resaltado: "Dios lo cambia por descanso real", despues: " para tu alma.", verso: '"Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar."', cita: "Mateo 11:28 · RV 1909", color: "#1FCB7A", tinta: "#1A1714" },
+        { carga: "Sanidad · Heridas profundas", antes: "Donde hubo ruptura o dolor, ", resaltado: "Jesús vendajea y sana tu corazón", despues: " sin prisa y con ternura.", verso: '"El sana á los quebrantados de corazón, y liga sus heridas."', cita: "Salmo 147:3 · RV 1909", color: "#4CD897", tinta: "#1A1714" },
+        { carga: "Sanidad · Ansiedad y mente acelerada", antes: "El ruido que no te deja dormir, ", resaltado: "Dios lo transforma en paz que te guarda", despues: " cada día.", verso: '"Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones."', cita: "Filipenses 4:7 · RV 1909", color: "#1FCB7A", tinta: "#1A1714" },
+        { carga: "Sanidad · Culpa y pasado", antes: "Ningún error de ayer pesa más que ", resaltado: "el perdón completo que Jesús te regala hoy", despues: ".", verso: '"Ahora pues, ninguna condenación hay para los que están en Cristo Jesús."', cita: "Romanos 8:1 · RV 1909", color: "#F5C438", tinta: "#1A1714" },
+        { carga: "Sanidad · Miedo e incertidumbre", antes: "Donde ves oscuridad adelante, ", resaltado: "Dios toma tu mano derecha y te sostiene", despues: ".", verso: '"No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo."', cita: "Isaías 41:10 · RV 1909", color: "#1FCB7A", tinta: "#1A1714" },
+        { carga: "Sanidad · Soledad y vacío", antes: "Nunca más tienes que caminar invisible: ", resaltado: "el amor de Dios te rodea y te llama familia", despues: ".", verso: '"Con amor eterno te he amado; por tanto te soporté con misericordia."', cita: "Jeremías 31:3 · RV 1909", color: "#4CD897", tinta: "#1A1714" },
+        { carga: "Sanidad · Cuerpo y aflicción", antes: "Aun en la enfermedad o la debilidad, ", resaltado: "Jesús llevó nuestro dolor para traer sanidad", despues: ".", verso: '"Mas él herido fué por nuestras rebeliones... y por su llaga fuimos nosotros curados."', cita: "Isaías 53:5 · RV 1909", color: "#1FCB7A", tinta: "#1A1714" },
+        { carga: "Sanidad · Duelo y lágrimas", antes: "Ninguna lágrima tuya se pierde: ", resaltado: "Dios está más cerca cuando más te duele", despues: ".", verso: '"Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu."', cita: "Salmo 34:18 · RV 1909", color: "#F5C438", tinta: "#1A1714" },
+        { carga: "El Camino · Cuando no sabes seguir", antes: "Cuando perdiste el mapa de tu vida, ", resaltado: "Jesús mismo se convierte en tu camino seguro", despues: ".", verso: '"Jesús le dice: Yo soy el camino, y la verdad, y la vida."', cita: "Juan 14:6 · RV 1909", color: "#1FCB7A", tinta: "#1A1714" },
+        { carga: "La Verdad y la Vida · Nuevo amanecer", antes: "No viniste a sobrevivir: ", resaltado: "en Jesús hay verdad que libera y vida en abundancia", despues: ".", verso: '"Yo soy el camino, y la verdad, y la vida... Yo he venido para que tengan vida en abundancia."', cita: "Juan 14:6 y 10:10 · RV 1909", color: "#4CD897", tinta: "#1A1714" }
+      ];
+
+      /* Notas reales de la comunidad en Guayaquil (#VenYVe) */
+      const LUCES_CIUDAD = [
+        { texto: '"Si hoy te detuviste en rojo, respira: mañana sale el sol y Dios sigue contigo."', autor: "#VenYVe · La Alborada", tipo: "verde" },
+        { texto: '"No estás roto para siempre. Lo que duele hoy puede sanar de verdad en manos de Jesús."', autor: "#VenYVe · Av. Isidro Ayora", tipo: "amarilla" },
+        { texto: '"Yo también entré un domingo sin ganas de nada y encontré una paz que no sabía explicar."', autor: "#VenYVe · Sauces", tipo: "verde" },
+        { texto: '"Tu semana pesada no define tu futuro. Jesús es el camino cuando no ves salida."', autor: "#VenYVe · Samanes", tipo: "verde" },
+        { texto: '"Si estás leyendo esto en el tráfico, alguien hoy está orando por ti en esta ciudad."', autor: "#VenYVe · Familia IECA", tipo: "amarilla" }
+      ];
+
+      const EMOCIONES = [
+        {
+          id: "cansancio", nombre: "Cansancio", sanidadCorta: "Descanso real",
+          frase: "No te vamos a pedir que hagas más. Te vamos a invitar a soltar.",
+          puente: "Jesús nunca rechazó a alguien agotado. Su primera invitación no fue un reglamento, fue descanso.",
+          versiculo: '"Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar."',
+          cita: "Mateo 11:28 · RV 1909",
+          oracion: '"Jesús, estoy cansado de sostener todo solo. Regálame un respiro real esta semana."',
+          autor: "Carlos · La Alborada",
+          historia: [
+            "Llegué un domingo agotado de trabajar seis días seguidos sin sentir descanso.",
+            "Pensé que me llenarían de reglas, pero me senté atrás y por fin pude respirar.",
+            "Entendí que Jesús no venía a exigirme más, sino a quitarme peso."
+          ],
+          puenteDias: ["Hoy: suelta una preocupación antes de dormir.", "Mañana: lee Mateo 11:28 en un minuto.", "Domingo: ven con ropa cómoda y descansa."]
+        },
+        {
+          id: "ansiedad", nombre: "Ansiedad", sanidadCorta: "Paz que guarda",
+          frase: "No tienes que tenerlo todo resuelto para respirar en paz.",
+          puente: "Cuando la mente no se apaga ni en un semáforo, Jesús ofrece una paz que guarda tu corazón.",
+          versiculo: '"Por nada estéis afanosos... Y la paz de Dios guardará vuestros corazones."',
+          cita: "Filipenses 4:6-7 · RV 1909",
+          oracion: '"Dios, mi mente no para. Pongo en tus manos lo que hoy no puedo controlar."',
+          autor: "Andrea · Sauces",
+          historia: [
+            "Me despertaba con el pecho apretado pensando en todo lo que podía salir mal.",
+            "Un domingo entré solo a escuchar y sentí una calma que hacía años no tenía.",
+            "Los problemas no se fueron de golpe, pero ya no los enfrento con miedo."
+          ],
+          puenteDias: ["Hoy: haz la pausa de paz de 15 segundos.", "Mañana: entrega a Dios una sola preocupación.", "Domingo: desconecta del ruido y recibe paz."]
+        },
+        {
+          id: "soledad", nombre: "Soledad", sanidadCorta: "Familia y compañía",
+          frase: "Hay una silla esperándote y gente real dispuesta a conocerte.",
+          puente: "Se puede vivir rodeado de tráfico y personas y aun así sentirse invisible. Para Jesús nunca lo has sido.",
+          versiculo: '"El Dios que hace habitar en familia los solos."',
+          cita: "Salmo 68:6 · RV 1909",
+          oracion: '"Jesús, a veces siento que camino solo. Acompáñame hoy y rodéame de gente sincera."',
+          autor: "Luis · Samanes",
+          historia: [
+            "Me mudé de ciudad y pasaba semanas sin una conversación real.",
+            "Entré a IECA sin conocer a nadie y salí sintiendo que encontré casa.",
+            "Dar el primer paso da nervios, pero nadie te deja afuera."
+          ],
+          puenteDias: ["Hoy: recuerda que Dios conoce tu nombre.", "Mañana: avísanos por WhatsApp si vienes.", "Domingo: ven aunque sea solo, aquí eres bienvenido."]
+        },
+        {
+          id: "vacio", nombre: "Vacío", sanidadCorta: "Vida en abundancia",
+          frase: "Si lo que lograste no alcanzó a llenarte, estás buscando algo más grande.",
+          puente: "El vacío no se tapa con más ruido. Jesús vino para darte vida real, con propósito y luz.",
+          versiculo: '"Yo he venido para que tengan vida, y para que la tengan en abundancia."',
+          cita: "Juan 10:10 · RV 1909",
+          oracion: '"Dios, siento un vacío que nada llena del todo. Muéstrame si eres tú a quien busco."',
+          autor: "David · La Garzota",
+          historia: [
+            "Tenía metas y trabajo, pero cada domingo sentía un hueco enorme por dentro.",
+            "Escuché hablar de Jesús sin religiosidad y algo cambió en mi corazón.",
+            "Encontré un sentido que no depende de cómo me vaya la semana."
+          ],
+          puenteDias: ["Hoy: regálate 5 minutos en silencio sin celular.", "Mañana: mira un mensaje breve en @iecatv.", "Domingo: ven con tus preguntas abiertas."]
+        },
+        {
+          id: "miedo", nombre: "Miedo al futuro", sanidadCorta: "Valentía y sostén",
+          frase: "No necesitas ver todo el camino hoy; solo el siguiente paso con luz.",
+          puente: "La incertidumbre pesa fuerte, pero Jesús ya está en tu mañana antes de que llegues.",
+          versiculo: '"No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo."',
+          cita: "Isaías 41:10 · RV 1909",
+          oracion: '"Señor, no sé qué viene adelante, pero decido caminar contigo un día a la vez."',
+          autor: "Paola · La Alborada",
+          historia: [
+            "Tenía miedo constante por mi familia y por lo que venía este año.",
+            "Aprendí a entregar cada mañana a Dios antes de salir.",
+            "La fe me devolvió la valentía para avanzar."
+          ],
+          puenteDias: ["Hoy: lee Isaías 41:10 antes de dormir.", "Mañana: envía un motivo de oración anónimo.", "Domingo: fortalece tu fe en comunidad."]
+        },
+        {
+          id: "economia", nombre: "Presión económica", sanidadCorta: "Paz y provisión",
+          frase: "Tu valor como persona no se mide por tus deudas ni por el cierre de mes.",
+          puente: "Aquí nadie te pedirá dinero ni te venderá promesas vacías. Oramos contigo y caminamos con esperanza.",
+          versiculo: '"Jehová es mi pastor; nada me faltará."',
+          cita: "Salmo 23:1 · RV 1909",
+          oracion: '"Dios, tú ves mis responsabilidades. Dame sabiduría, puertas abiertas y paz en casa."',
+          autor: "Jorge · Urdenor",
+          historia: [
+            "Evitaba las iglesias porque pensaba que solo hablaban de dinero.",
+            "Aquí encontré oración genuina, apoyo sincero y cero presión.",
+            "Dios fue abriendo puertas paso a paso mientras cuidaba nuestra paz."
+          ],
+          puenteDias: ["Hoy: respira hondo, tu dignidad no es una cifra.", "Mañana: déjanos orar por tu trabajo.", "Domingo: ven como invitado, sin presión."]
+        },
+        {
+          id: "culpa", nombre: "Culpa", sanidadCorta: "Perdón completo",
+          frase: "Aquí nadie te va a señalar. Todos llegamos cargando errores.",
+          puente: "Jesús no vino a condenar tu pasado, sino a ofrecerte un borrón y cuenta nueva real.",
+          versiculo: '"Ahora pues, ninguna condenación hay para los que están en Cristo Jesús."',
+          cita: "Romanos 8:1 · RV 1909",
+          oracion: '"Jesús, me equivoqué y esto pesa demasiado. Recibo hoy tu perdón y un nuevo comienzo."',
+          autor: "Esteban · Guayacanes",
+          historia: [
+            "Creí que si entraba a una iglesia la gente me iba a juzgar por mi pasado.",
+            "Descubrí que todos somos personas perdonadas empezando de nuevo.",
+            "Ese domingo solté una culpa que cargaba hace años."
+          ],
+          puenteDias: ["Hoy: deja de castigarte; lee Romanos 8:1.", "Mañana: mira la guía 'Empezar hoy'.", "Domingo: entra libre, nadie cuenta tus errores."]
+        },
+        {
+          id: "desilusion", nombre: "Desilusión", sanidadCorta: "Confianza nueva",
+          frase: "Las personas fallan, incluso en la religión. Jesús nunca te fallará.",
+          puente: "Si una mala experiencia te alejó de la fe, te entendemos. Mira a Jesús directamente, sin apariencias.",
+          versiculo: '"Cercano está Jehová á los quebrantados de corazón."',
+          cita: "Salmo 34:18 · RV 1909",
+          oracion: '"Jesús, me cuesta volver a confiar. Muéstrame quién eres tú de verdad."',
+          autor: "Gabriela · La Alborada",
+          historia: [
+            "Había prometido no volver a una iglesia tras una decepción fuerte.",
+            "Vine por curiosidad y encontré trato sencillo y cero apariencias.",
+            "Jesús es mucho mejor que cualquier etiqueta religiosa."
+          ],
+          puenteDias: ["Hoy: separa las fallas humanas de quién es Jesús.", "Mañana: escucha un mensaje en @iecatv.", "Domingo: ven a observar a tu propio ritmo."]
+        },
+        {
+          id: "corazon", nombre: "Corazón roto", sanidadCorta: "Sanidad interior",
+          frase: "Aunque hoy duela mucho, esta herida no es el final de tu historia.",
+          puente: "Jesús conoce el dolor de la pérdida y la traición. No minimiza lo que sientes: sana con paciencia.",
+          versiculo: '"El sana á los quebrantados de corazón, y liga sus heridas."',
+          cita: "Salmo 147:3 · RV 1909",
+          oracion: '"Señor, mi corazón duele hoy. Quédate cerca de mí y ayúdame a sanar."',
+          autor: "Valeria · Kennedy",
+          historia: [
+            "Tras una ruptura no podía fingir que estaba bien.",
+            "Aquí no tuve que poner cara feliz; simplemente dejé que Dios me consolara.",
+            "Poco a poco el dolor dejó de definir mis días."
+          ],
+          puenteDias: ["Hoy: no te exijas estar bien a la fuerza.", "Mañana: guarda tu póster de esperanza.", "Domingo: ven a un lugar seguro para sanar."]
+        },
+        {
+          id: "duelo", nombre: "Un duelo", sanidadCorta: "Consuelo cercano",
+          frase: "No vamos a darte frases hechas. Vamos a acompañarte con respeto.",
+          puente: "Jesús lloró frente a una tumba. Él entiende tu silencio y sostiene tu corazón en la ausencia.",
+          versiculo: '"Cercano está Jehová á los quebrantados de corazón."',
+          cita: "Salmo 34:18 · RV 1909",
+          oracion: '"Dios, extraño mucho a quien se fue. Sostén mi corazón y dame fuerzas hoy."',
+          autor: "Marco · La Alborada",
+          historia: [
+            "Cuando perdí a mi papá no quería consejos, solo no hundirme.",
+            "Encontré respeto, abrazos sinceros y una esperanza real más allá de la muerte.",
+            "El recuerdo sigue conmigo, pero ahora hay consuelo."
+          ],
+          puenteDias: ["Hoy: honra tu dolor sin prisa.", "Mañana: déjanos orar por tu familia.", "Domingo: ven en silencio a recibir consuelo."]
+        },
+        {
+          id: "sinrumbo", nombre: "Sin rumbo", sanidadCorta: "Camino seguro",
+          frase: "Perder el mapa no significa haber perdido el destino.",
+          puente: "Cuando no sabes qué decisión tomar, Jesús ilumina el paso que tienes justo delante.",
+          versiculo: '"Lámpara es á mis pies tu palabra, y lumbrera á mi camino."',
+          cita: "Salmo 119:105 · RV 1909",
+          oracion: '"Jesús, no tengo claro qué rumbo tomar. Ilumina mi siguiente decisión."',
+          autor: "Mateo · Generación IECA",
+          historia: [
+            "Estaba en automático sintiendo que perdía el tiempo.",
+            "Empecé a venir los sábados a Generación IECA y los domingos.",
+            "Descubrir propósito con Dios cambió cómo decido mi vida."
+          ],
+          puenteDias: ["Hoy: pide luz para un solo paso pequeño.", "Mañana: revisa los horarios de jóvenes y domingos.", "Domingo: ven a escuchar una palabra clara."]
+        },
+        {
+          id: "curiosidad", nombre: "Solo curiosidad", sanidadCorta: "Verdad y vida",
+          frase: "Perfecto. No tienes que creer nada para entrar y ver por ti mismo.",
+          puente: "Cuando un escéptico dudó de Jesús, nadie discutió con él. La respuesta fue simple: Ven y ve.",
+          versiculo: '"Dícele Felipe: Ven y ve."',
+          cita: "Juan 1:46 · RV 1909",
+          oracion: '"Dios, tengo dudas, pero si estás cerca, quiero conocerte sin prejuicios."',
+          autor: "Ricardo · La Alborada",
+          historia: [
+            "Escaneé el código por pura curiosidad en la avenida.",
+            "Fui un domingo en modo observador y me sorprendió lo claro y humano que fue.",
+            "Nadie me presionó y decidí volver."
+          ],
+          puenteDias: ["Hoy: guarda la página para curiosear luego.", "Mañana: explora los 4 colores del escudo IECA.", "Domingo: ven en modo observador."]
+        }
+      ];
+
+      const PILARES_IECA = {
+        salvador: { titulo: "Jesús, quien te rescata y te da un nuevo comienzo", desc: "El rojo de la cruz recuerda que no tienes que arreglar tu pasado para acercarte a Dios.", cita: "Romanos 5:8 · RV 1909", color: "#D92027" },
+        sanador: { titulo: "Jesús, quien sana tu cuerpo, mente e historia", desc: "El azul de la copa habla de restauración real para tus heridas físicas y emocionales.", cita: "Isaías 53:5 · RV 1909", color: "#1C3D99" },
+        bautizador: { titulo: "Jesús, quien llena tu día de fuerza y paz", desc: "El amarillo de la paloma representa al Espíritu Santo caminando contigo cada día.", cita: "Hechos 1:8 · RV 1909", color: "#E5B900" },
+        rey: { titulo: "Jesús, la esperanza segura para el futuro", desc: "El morado de la corona recuerda que el dolor no tiene la última palabra: viene un amanecer eterno.", cita: "Apocalipsis 21:4 · RV 1909", color: "#6A2386" }
+      };
+
+      /* ======================================================================
+         2. ESTADO
+         ====================================================================== */
+      const estado = {
+        qrActual: "semaforo",
+        indiceSenal: 0,
+        indiceSanidad: 0,
+        indiceLuz: 0,
+        emocionActual: EMOCIONES[0],
+        domingos: [],
+        indiceDomingo: 0,
+        horaServicio: "08:00",
+        filtroAgenda: "todos",
+        timerSenal: null,
+        timerSanidad: null,
+        timerHistoria: null,
+        timerRespiro: null
+      };
+
+      /* ======================================================================
+         3. UTILIDADES (TOAST, PORTAPAPELES SEGURO, HORA DE GUAYAQUIL)
+         ====================================================================== */
+      let toastTimer = null;
+      function mostrarToast(msg) {
+        const el = document.getElementById("toast-estado");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("visible"), 3000);
+      }
+
+      function copiarTextoSeguro(texto, msgOk) {
+        try {
+          const area = document.createElement("textarea");
+          area.value = texto;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.top = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(area);
+          if (ok) {
+            mostrarToast(msgOk || "Copiado.");
+            return;
+          }
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(() => mostrarToast(msgOk || "Copiado.")).catch(() => mostrarToast("No se pudo copiar."));
+        }
+      }
+
+      function compartirOcopiar(titulo, texto, url) {
+        const completo = url ? texto + " " + url : texto;
+        if (navigator.share) {
+          navigator.share({ title: titulo, text: texto, url: url || undefined }).catch(() => copiarTextoSeguro(completo, "Copiado para compartir."));
+        } else {
+          copiarTextoSeguro(completo, "Copiado para compartir.");
+        }
+      }
+
+      function obtenerAhoraGuayaquil() {
+        const ahora = new Date();
+        const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
+        return new Date(utc - 5 * 3600000);
+      }
+
+      function calcularProximosDomingos() {
+        const hoy = obtenerAhoraGuayaquil();
+        let diff = (7 - hoy.getDay()) % 7;
+        if (diff === 0 && hoy.getHours() >= 11) diff = 7;
+        const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+        const mesesL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+        const lista = [];
+        for (let i = 0; i < 3; i++) {
+          const f = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + diff + i * 7);
+          lista.push({
+            fechaObj: f,
+            iso: f.getFullYear() + "-" + String(f.getMonth() + 1).padStart(2, "0") + "-" + String(f.getDate()).padStart(2, "0"),
+            corto: "Dom " + f.getDate() + " " + meses[f.getMonth()],
+            largo: "Domingo " + f.getDate() + " de " + mesesL[f.getMonth()]
+          });
+        }
+        return lista;
+      }
+
+      function obtenerProximaReunion() {
+        const ahora = obtenerAhoraGuayaquil();
+        const dHoy = ahora.getDay();
+        const mHoy = ahora.getHours() * 60 + ahora.getMinutes();
+        let mejor = null;
+        let minDelta = Infinity;
+        IGLESIA.agendaSemanal.forEach((item, idx) => {
+          const [h, m] = item.horaInicio.split(":").map(Number);
+          let dDiff = (item.diaIndex - dHoy + 7) % 7;
+          if (dDiff === 0 && h * 60 + m <= mHoy) dDiff = 7;
+          const delta = dDiff * 1440 + (h * 60 + m - mHoy);
+          if (delta < minDelta) {
+            minDelta = delta;
+            mejor = { item, idx, diffDias: dDiff };
+          }
+        });
+        return mejor;
+      }
+
+      /* ======================================================================
+         4. SEÑALES DE AMANECER (ROJO) Y SANIDAD (VERDE)
+         ====================================================================== */
+      function renderizarSenal(indice, animar) {
+        const s = SENALES_ALBA[indice % SENALES_ALBA.length];
+        const card = document.getElementById("senal-card");
+        const txt = document.getElementById("senal-texto");
+        const cita = document.getElementById("senal-cita");
+        const barra = document.getElementById("senal-barra-fill");
+        if (!card || !txt) return;
+
+        const aplicar = () => {
+          document.documentElement.style.setProperty("--senal-acento", s.color);
+          document.documentElement.style.setProperty("--senal-tinta", s.tinta);
+          txt.textContent = "";
+          txt.appendChild(document.createTextNode(s.antes));
+          const span = document.createElement("span");
+          span.className = "senal-resaltado";
+          span.textContent = s.resaltado;
+          txt.appendChild(span);
+          txt.appendChild(document.createTextNode(s.despues));
+          cita.textContent = String(indice + 1).padStart(2, "0") + "/" + SENALES_ALBA.length + " · " + s.cita;
+          card.classList.remove("cambiando");
+
+          if (barra) {
+            barra.style.transition = "none";
+            barra.style.width = "0%";
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                barra.style.transition = "width 7400ms linear, background-color 420ms ease";
+                barra.style.width = "100%";
+              });
+            });
+          }
+        };
+
+        if (animar) {
+          card.classList.add("cambiando");
+          setTimeout(aplicar, 180);
+        } else {
+          aplicar();
+        }
+      }
+
+      function reiniciarRotacionSenales() {
+        if (estado.timerSenal) clearInterval(estado.timerSenal);
+        estado.timerSenal = setInterval(() => {
+          estado.indiceSenal = (estado.indiceSenal + 1) % SENALES_ALBA.length;
+          renderizarSenal(estado.indiceSenal, true);
+        }, 7500);
+      }
+
+      function renderizarSenalSanidad(indice, animar) {
+        const s = SENALES_SANIDAD[indice % SENALES_SANIDAD.length];
+        const card = document.getElementById("sanidad-card");
+        const etq = document.getElementById("sanidad-etiqueta");
+        const txt = document.getElementById("sanidad-texto");
+        const verso = document.getElementById("sanidad-verso");
+        const cita = document.getElementById("sanidad-cita");
+        const barra = document.getElementById("sanidad-barra-fill");
+        if (!card || !txt) return;
+
+        const aplicar = () => {
+          document.documentElement.style.setProperty("--sanidad-acento", s.color);
+          document.documentElement.style.setProperty("--sanidad-tinta", s.tinta);
+          etq.textContent = s.carga;
+          txt.textContent = "";
+          txt.appendChild(document.createTextNode(s.antes));
+          const span = document.createElement("span");
+          span.className = "senal-resaltado en-verde";
+          span.textContent = s.resaltado;
+          txt.appendChild(span);
+          txt.appendChild(document.createTextNode(s.despues));
+          verso.textContent = s.verso;
+          cita.textContent = String(indice + 1).padStart(2, "0") + "/" + SENALES_SANIDAD.length + " · " + s.cita;
+          card.classList.remove("cambiando");
+
+          if (barra) {
+            barra.style.transition = "none";
+            barra.style.width = "0%";
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                barra.style.transition = "width 8400ms linear, background-color 420ms ease";
+                barra.style.width = "100%";
+              });
+            });
+          }
+        };
+
+        if (animar) {
+          card.classList.add("cambiando");
+          setTimeout(aplicar, 180);
+        } else {
+          aplicar();
+        }
+      }
+
+      function reiniciarRotacionSanidad() {
+        if (estado.timerSanidad) clearInterval(estado.timerSanidad);
+        estado.timerSanidad = setInterval(() => {
+          estado.indiceSanidad = (estado.indiceSanidad + 1) % SENALES_SANIDAD.length;
+          renderizarSenalSanidad(estado.indiceSanidad, true);
+        }, 8500);
+      }
+
+      /* ======================================================================
+         5. CIELO DE LUCES (#VenYVe) Y MOMENTO TÁCTIL DE SOLTAR
+         ====================================================================== */
+      function renderizarCieloLuces() {
+        const strip = document.getElementById("cielo-luces-strip");
+        const msg = document.getElementById("luz-mensaje-activo");
+        const aut = document.getElementById("luz-autor-activo");
+        if (!strip) return;
+
+        strip.innerHTML = "";
+        LUCES_CIUDAD.forEach((luz, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "orb-luz" + (luz.tipo === "amarilla" ? " amarilla" : "");
+          btn.setAttribute("aria-label", "Leer luz " + (idx + 1));
+          btn.setAttribute("aria-pressed", idx === estado.indiceLuz ? "true" : "false");
+          btn.addEventListener("click", () => {
+            estado.indiceLuz = idx;
+            strip.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+            msg.textContent = luz.texto;
+            aut.textContent = luz.autor;
+          });
+          strip.appendChild(btn);
+        });
+
+        const activa = LUCES_CIUDAD[estado.indiceLuz] || LUCES_CIUDAD[0];
+        msg.textContent = activa.texto;
+        aut.textContent = activa.autor;
+      }
+
+      function configurarBotonSoltar() {
+        const btn = document.getElementById("btn-soltar");
+        const caja = document.getElementById("soltar-caja");
+        const fill = document.getElementById("soltar-fill");
+        const anillo = document.getElementById("soltar-anillo-progreso");
+        const label = document.getElementById("soltar-label");
+        const flash = document.getElementById("flash-verde");
+        if (!btn || !fill || !anillo) return;
+
+        const PERIMETRO = 75.4;
+        const DURACION = 1350;
+        let rafId = null;
+        let inicio = 0;
+        let completado = false;
+
+        function resetear() {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          completado = false;
+          caja.classList.remove("presionando", "liberado");
+          btn.classList.remove("presionando", "liberado");
+          fill.style.transform = "scaleX(0)";
+          anillo.style.strokeDashoffset = String(PERIMETRO);
+          label.textContent = "Mantén presionado para soltar";
+        }
+
+        function completarLiberacion() {
+          completado = true;
+          if (rafId) cancelAnimationFrame(rafId);
+          caja.classList.remove("presionando");
+          caja.classList.add("liberado");
+          btn.classList.remove("presionando");
+          btn.classList.add("liberado");
+          fill.style.transform = "scaleX(1)";
+          anillo.style.strokeDashoffset = "0";
+          label.textContent = "Luz verde encendida ✓";
+          if (navigator.vibrate) {
+            try { navigator.vibrate([18, 40, 28]); } catch (e) {}
+          }
+          if (flash) {
+            flash.classList.add("activo");
+            setTimeout(() => flash.classList.remove("activo"), 650);
+          }
+          mostrarToast("Luz verde para sanar. Jesús camina contigo.");
+
+          const mapaSanidad = { cansancio: 0, corazon: 1, ansiedad: 2, culpa: 3, miedo: 4, soledad: 5, vacio: 5, economia: 4, duelo: 7, sinrumbo: 8, desilusion: 1, curiosidad: 9 };
+          estado.indiceSanidad = mapaSanidad[estado.emocionActual.id] ?? 8;
+          renderizarSenalSanidad(estado.indiceSanidad, false);
+          reiniciarRotacionSanidad();
+
+          setTimeout(() => {
+            const verdeSec = document.getElementById("estacion-verde");
+            if (verdeSec) verdeSec.scrollIntoView({ behavior: "smooth", block: "start" });
+            setTimeout(resetear, 1400);
+          }, 420);
+        }
+
+        function avanzar(ts) {
+          const progreso = Math.min(1, (ts - inicio) / DURACION);
+          fill.style.transform = "scaleX(" + progreso + ")";
+          anillo.style.strokeDashoffset = String(PERIMETRO * (1 - progreso));
+          if (progreso >= 1) completarLiberacion();
+          else rafId = requestAnimationFrame(avanzar);
+        }
+
+        function iniciarPresion(ev) {
+          if (completado) return;
+          if (ev.type === "pointerdown" && ev.button !== 0 && ev.pointerType === "mouse") return;
+          inicio = performance.now();
+          caja.classList.add("presionando");
+          btn.classList.add("presionando");
+          label.textContent = "Soltando... sigue sosteniendo";
+          if (navigator.vibrate) {
+            try { navigator.vibrate(10); } catch (e) {}
+          }
+          rafId = requestAnimationFrame(avanzar);
+        }
+
+        function cancelarPresion() {
+          if (completado || !rafId) return;
+          resetear();
+          mostrarToast("Mantén presionado 1 segundo para soltarlo.");
+        }
+
+        btn.addEventListener("pointerdown", iniciarPresion);
+        btn.addEventListener("pointerup", cancelarPresion);
+        btn.addEventListener("pointerleave", cancelarPresion);
+        btn.addEventListener("pointercancel", cancelarPresion);
+        btn.addEventListener("keydown", (ev) => {
+          if ((ev.key === "Enter" || ev.key === " ") && !completado && !rafId) {
+            ev.preventDefault();
+            inicio = performance.now();
+            caja.classList.add("presionando");
+            btn.classList.add("presionando");
+            label.textContent = "Soltando en manos de Jesús...";
+            rafId = requestAnimationFrame(avanzar);
+          }
+        });
+      }
+
+      /* ======================================================================
+         6. RUTAS QR Y EMOCIONES
+         ====================================================================== */
+      function aplicarRutaQR(slug) {
+        const ruta = QR_LUGARES[slug] || QR_LUGARES.semaforo;
+        estado.qrActual = ruta.slug;
+        const badgeCodigo = document.getElementById("qr-badge-codigo");
+        const badgeNombre = document.getElementById("qr-badge-nombre");
+        const lugarTexto = document.getElementById("qr-lugar-texto");
+        if (badgeCodigo) badgeCodigo.textContent = ruta.codigo;
+        if (badgeNombre) badgeNombre.textContent = ruta.nombreCorto;
+        if (lugarTexto) lugarTexto.textContent = ruta.etiquetaLugar;
+        document.getElementById("titular-rojo").textContent = ruta.titular;
+        document.getElementById("bajada-rojo").textContent = ruta.bajada;
+        document.getElementById("cta-rojo-texto").textContent = ruta.ctaTexto;
+        document.getElementById("btn-guardar-despues").textContent = ruta.textoGuardar;
+        document.getElementById("tarjeta-impresa-codigo").textContent = ruta.codigo + " · " + ruta.nombreCorto;
+        document.getElementById("tarjeta-impresa-texto").textContent = ruta.fraseImpresa;
+
+        document.querySelectorAll("#qr-rutas-lista button").forEach((b) => {
+          b.setAttribute("aria-pressed", b.dataset.slug === ruta.slug ? "true" : "false");
+        });
+        actualizarEnlacesVisita(false);
+      }
+
+      function construirEmociones() {
+        const grid = document.getElementById("grid-emociones");
+        if (!grid) return;
+        grid.innerHTML = "";
+        EMOCIONES.forEach((em) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-emocion";
+          btn.innerHTML = "<span>" + em.nombre + '</span><span class="chip-punto" aria-hidden="true"></span>';
+          btn.addEventListener("click", () => seleccionarEmocion(em.id, true));
+          grid.appendChild(btn);
+        });
+      }
+
+      function actualizarPuenteDias(em) {
+        const lista = document.getElementById("puente-lista");
+        if (!lista) return;
+        lista.innerHTML = "";
+        em.puenteDias.forEach((paso, idx) => {
+          const li = document.createElement("li");
+          const partes = paso.split(":");
+          li.innerHTML = "<strong>Paso " + (idx + 1) + " · " + partes[0] + "</strong>" + partes.slice(1).join(":").trim();
+          lista.appendChild(li);
+        });
+      }
+
+      function seleccionarEmocion(id, cambiarVista) {
+        const em = EMOCIONES.find((x) => x.id === id) || EMOCIONES[0];
+        estado.emocionActual = em;
+
+        document.getElementById("resp-emocion-tag").textContent = em.nombre;
+        document.getElementById("resp-frase").textContent = em.frase;
+        document.getElementById("resp-puente").textContent = em.puente;
+        document.getElementById("resp-versiculo").textContent = em.versiculo;
+        document.getElementById("resp-cita").textContent = em.cita;
+
+        // Actualizar intercambio simbólico en Estación 3 (Verde)
+        document.getElementById("intercambio-antes").textContent = em.nombre;
+        document.getElementById("intercambio-despues").textContent = em.sanidadCorta;
+
+        actualizarPuenteDias(em);
+
+        if (cambiarVista) {
+          const sel = document.getElementById("vista-seleccion");
+          const rev = document.getElementById("vista-revelacion");
+          if (sel) sel.classList.add("oculta");
+          if (rev) {
+            rev.classList.remove("activa");
+            void rev.offsetWidth;
+            rev.classList.add("activa");
+          }
+          if (navigator.vibrate) {
+            try { navigator.vibrate(10); } catch (e) {}
+          }
+        }
+      }
+
+      function volverASeleccionEmocion() {
+        const sel = document.getElementById("vista-seleccion");
+        const rev = document.getElementById("vista-revelacion");
+        if (rev) rev.classList.remove("activa");
+        if (sel) sel.classList.remove("oculta");
+        document.querySelectorAll("#vista-seleccion [data-reveal]").forEach((el) => {
+          el.classList.add("es-visible");
+        });
+      }
+
+      /* ======================================================================
+         7. ESTACIÓN 4 (ALBA): DOMINGOS, CALENDARIO, MAPAS, WHATSAPP Y AGENDA
+         ====================================================================== */
+      function construirDomingos() {
+        estado.domingos = calcularProximosDomingos();
+        const wrap = document.getElementById("chips-domingos");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        estado.domingos.forEach((dom, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-alba";
+          btn.textContent = dom.corto;
+          btn.setAttribute("aria-pressed", idx === estado.indiceDomingo ? "true" : "false");
+          btn.addEventListener("click", () => {
+            estado.indiceDomingo = idx;
+            wrap.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+            actualizarEnlacesVisita(true);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function actualizarEnlacesVisita(animar) {
+        const dom = estado.domingos[estado.indiceDomingo];
+        if (!dom) return;
+        const ruta = QR_LUGARES[estado.qrActual] || QR_LUGARES.semaforo;
+
+        document.getElementById("pase-domingo").textContent = dom.largo;
+        document.getElementById("pase-hora").textContent = estado.horaServicio + " · Av. Isidro Ayora";
+        if (animar) {
+          const box = document.getElementById("resumen-eleccion");
+          box.classList.remove("pulso");
+          void box.offsetWidth;
+          box.classList.add("pulso");
+        }
+
+        const [h, m] = estado.horaServicio.split(":").map(Number);
+        const f = dom.fechaObj;
+        const ini = new Date(f.getFullYear(), f.getMonth(), f.getDate(), h, m);
+        const fin = new Date(ini.getTime() + IGLESIA.duracionMinutos * 60000);
+        const fmt = (d) =>
+          d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") +
+          "T" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "00";
+
+        document.getElementById("link-gcal").href =
+          "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+          encodeURIComponent("Domingo en IECA La Alborada (Ven y ve)") +
+          "&dates=" + fmt(ini) + "/" + fmt(fin) +
+          "&ctz=America/Guayaquil&location=" + encodeURIComponent(IGLESIA.direccion);
+
+        const { lat, lng } = IGLESIA.coordenadas;
+        document.getElementById("link-maps").href = "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng;
+        document.getElementById("link-waze").href = "https://waze.com/ul?ll=" + lat + "," + lng + "&navigate=yes";
+
+        const msgWA =
+          "Hola, escaneé el QR en " + ruta.etiquetaLugar +
+          " y pienso ir el " + dom.largo + " al servicio de las " + estado.horaServicio +
+          " en IECA La Alborada. ¿A qué hora recomiendan llegar?";
+        const baseWA = IGLESIA.whatsappNumero ? "https://wa.me/" + IGLESIA.whatsappNumero + "?text=" : "https://wa.me/?text=";
+        document.getElementById("link-whatsapp").href = baseWA + encodeURIComponent(msgWA);
+      }
+
+      function descargarICS() {
+        const dom = estado.domingos[estado.indiceDomingo];
+        if (!dom) return;
+        const [h, m] = estado.horaServicio.split(":").map(Number);
+        const f = dom.fechaObj;
+        const ini = new Date(f.getFullYear(), f.getMonth(), f.getDate(), h, m);
+        const fin = new Date(ini.getTime() + IGLESIA.duracionMinutos * 60000);
+        const sabado = new Date(f.getFullYear(), f.getMonth(), f.getDate() - 1, 19, 0);
+        const fmt = (d) =>
+          d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") +
+          "T" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "00";
+
+        const ics = [
+          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//IECA La Alborada//Ven y ve//ES",
+          "BEGIN:VEVENT",
+          "UID:venyve-" + dom.iso + "-" + estado.horaServicio.replace(":", "") + "@ieca",
+          "DTSTAMP:" + fmt(obtenerAhoraGuayaquil()),
+          "DTSTART;TZID=America/Guayaquil:" + fmt(ini),
+          "DTEND;TZID=America/Guayaquil:" + fmt(fin),
+          "SUMMARY:Domingo en IECA La Alborada (Ven y ve)",
+          "DESCRIPTION:Ven como estás. Te esperamos con amor en IECA La Alborada.",
+          "LOCATION:" + IGLESIA.direccion,
+          "BEGIN:VALARM", "ACTION:DISPLAY",
+          "DESCRIPTION:Mañana te esperamos a las " + estado.horaServicio + " en IECA La Alborada.",
+          "TRIGGER;VALUE=DATE-TIME:" + fmt(sabado),
+          "END:VALARM", "END:VEVENT", "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "domingo-ieca-" + dom.iso + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        mostrarToast("Guardado con recordatorio el sábado 19:00.");
+      }
+
+      function renderizarAgendaSemanal() {
+        const tbody = document.getElementById("tbody-horarios");
+        if (!tbody) return;
+        const prox = obtenerProximaReunion();
+        tbody.innerHTML = "";
+        IGLESIA.agendaSemanal.forEach((item, idx) => {
+          if (estado.filtroAgenda !== "todos" && item.categoria !== estado.filtroAgenda) return;
+          const esProx = prox && prox.idx === idx;
+          const tr = document.createElement("tr");
+          if (esProx) tr.className = "fila-proxima";
+          tr.innerHTML =
+            "<td><strong>" + item.dia + "</strong>" + (esProx ? '<br><span class="badge-proxima">Próxima</span>' : "") + "</td>" +
+            "<td>" + item.nombre + "</td><td>" + item.horario + "</td><td>" + item.grupo + "</td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      function actualizarRelojYProxima() {
+        const ahora = obtenerAhoraGuayaquil();
+        const reloj = document.getElementById("reloj-guayaquil");
+        if (reloj) reloj.textContent = String(ahora.getHours()).padStart(2, "0") + ":" + String(ahora.getMinutes()).padStart(2, "0");
+
+        const prox = obtenerProximaReunion();
+        if (!prox) return;
+        const diaTxt = prox.diffDias === 0 ? "Hoy" : prox.diffDias === 1 ? "Mañana" : prox.item.dia;
+        const el = document.getElementById("proxima-reunion-texto");
+        if (el) el.textContent = "Próxima: " + diaTxt + " · " + prox.item.nombre + " (" + prox.item.horaInicio + ")";
+      }
+
+      /* ======================================================================
+         8. MODALES: RESPIRO, HISTORIA, PÓSTER 9:16 (#VenYVe)
+         ====================================================================== */
+      function abrirModal(id) {
+        const d = document.getElementById(id);
+        if (!d) return;
+        if (typeof d.showModal === "function") d.showModal();
+        else d.setAttribute("open", "");
+      }
+
+      function cerrarModal(d) {
+        if (!d) return;
+        if (typeof d.close === "function") d.close();
+        else d.removeAttribute("open");
+        if (d.id === "dialog-respiro" && estado.timerRespiro) { clearInterval(estado.timerRespiro); estado.timerRespiro = null; }
+        if (d.id === "dialog-historia" && estado.timerHistoria) { clearInterval(estado.timerHistoria); estado.timerHistoria = null; }
+      }
+
+      function iniciarRespiro15s() {
+        const circ = document.getElementById("respiro-circulo");
+        const fase = document.getElementById("respiro-fase");
+        const seg = document.getElementById("respiro-segundos");
+        const btn = document.getElementById("btn-iniciar-respiro");
+        if (estado.timerRespiro) clearInterval(estado.timerRespiro);
+        let r = 15;
+        btn.disabled = true;
+        btn.textContent = "Respira en silencio...";
+
+        const pintar = (s) => {
+          seg.textContent = s + "s";
+          circ.classList.remove("inhala", "sosten", "exhala");
+          if (s > 10) { fase.textContent = "Inhala lento"; circ.classList.add("inhala"); }
+          else if (s > 6) { fase.textContent = "Sostén en paz"; circ.classList.add("sosten"); }
+          else if (s > 0) { fase.textContent = "Suelta el peso"; circ.classList.add("exhala"); }
+          else { fase.textContent = "En paz"; }
+        };
+        pintar(r);
+        estado.timerRespiro = setInterval(() => {
+          r -= 1;
+          pintar(Math.max(0, r));
+          if (r <= 0) {
+            clearInterval(estado.timerRespiro);
+            estado.timerRespiro = null;
+            btn.disabled = false;
+            btn.textContent = "Repetir pausa (15 s)";
+            mostrarToast("Que esta paz te acompañe hoy.");
+          }
+        }, 1000);
+      }
+
+      function reproducirHistoriaEnSilencio() {
+        const lineas = estado.emocionActual.historia;
+        const txt = document.getElementById("subtitulo-texto");
+        const barra = document.getElementById("subtitulo-barra");
+        const btn = document.getElementById("btn-reproducir-historia");
+        if (estado.timerHistoria) clearInterval(estado.timerHistoria);
+
+        const inicio = Date.now();
+        const total = 10000;
+        let paso = 0;
+        txt.textContent = lineas[0];
+        btn.textContent = "Leyendo en silencio...";
+
+        estado.timerHistoria = setInterval(() => {
+          const dt = Date.now() - inicio;
+          barra.style.width = Math.min(100, (dt / total) * 100) + "%";
+          const nuevo = Math.min(lineas.length - 1, Math.floor((dt / total) * lineas.length));
+          if (nuevo !== paso) {
+            paso = nuevo;
+            txt.textContent = lineas[paso];
+          }
+          if (dt >= total) {
+            clearInterval(estado.timerHistoria);
+            estado.timerHistoria = null;
+            btn.textContent = "Volver a leer (10 s)";
+          }
+        }, 120);
+      }
+
+      function envolverTexto(ctx, texto, x, y, maxW, lh) {
+        const palabras = texto.split(" ");
+        let linea = "";
+        let yAct = y;
+        for (let i = 0; i < palabras.length; i++) {
+          const prueba = linea + palabras[i] + " ";
+          if (ctx.measureText(prueba).width > maxW && i > 0) {
+            ctx.fillText(linea.trim(), x, yAct);
+            linea = palabras[i] + " ";
+            yAct += lh;
+          } else {
+            linea = prueba;
+          }
+        }
+        ctx.fillText(linea.trim(), x, yAct);
+        return yAct + lh;
+      }
+
+      /* Póster 9:16 editorial de campaña: VEN Y VE · CARGA tachada -> SANIDAD en verde */
+      function dibujarTarjetaEsperanza() {
+        const canvas = document.getElementById("canvas-tarjeta");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const em = estado.emocionActual;
+
+        // Fondo esmeralda nocturno (Estación 3 Verde)
+        ctx.fillStyle = "#071C15";
+        ctx.fillRect(0, 0, 720, 1280);
+
+        // Halo verde luminoso superior derecho
+        ctx.beginPath();
+        ctx.arc(610, 180, 195, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(31, 203, 122, 0.14)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(610, 180, 118, 0, Math.PI * 2);
+        ctx.fillStyle = "#1FCB7A";
+        ctx.fill();
+
+        // Semáforo mínimo con luz verde encendida
+        ctx.fillStyle = "rgba(247, 239, 227, 0.25)";
+        ctx.beginPath(); ctx.arc(72, 92, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(106, 92, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1FCB7A";
+        ctx.beginPath(); ctx.arc(140, 92, 13, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = "#1FCB7A";
+        ctx.font = "800 22px sans-serif";
+        ctx.fillText("#VENYVE · JUAN 1:46 · GUAYAQUIL", 54, 158);
+
+        // Transformación protagonista: CARGA (tachada) -> SANIDAD (gigante en verde)
+        const cargaMayus = em.nombre.toUpperCase();
+        ctx.fillStyle = "rgba(247, 239, 227, 0.62)";
+        ctx.font = "700 42px sans-serif";
+        ctx.fillText(cargaMayus, 54, 286);
+        const wCarga = ctx.measureText(cargaMayus).width;
+        ctx.strokeStyle = "#F5C438";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(50, 272);
+        ctx.lineTo(58 + wCarga, 272);
+        ctx.stroke();
+
+        ctx.fillStyle = "#F5C438";
+        ctx.font = "800 40px sans-serif";
+        ctx.fillText("↓", 54, 344);
+
+        ctx.fillStyle = "#1FCB7A";
+        ctx.font = "900 64px sans-serif";
+        let y = envolverTexto(ctx, em.sanidadCorta.toUpperCase(), 54, 424, 610, 72);
+
+        y += 26;
+        ctx.fillStyle = "#F7EFE3";
+        ctx.font = "700 32px sans-serif";
+        y = envolverTexto(ctx, em.frase, 54, y, 610, 44);
+
+        y += 28;
+        ctx.fillStyle = "#1FCB7A";
+        ctx.fillRect(54, y - 20, 6, 132);
+        ctx.fillStyle = "rgba(247, 239, 227, 0.9)";
+        ctx.font = "400 26px sans-serif";
+        y = envolverTexto(ctx, em.versiculo, 78, y + 6, 580, 38);
+        ctx.fillStyle = "#1FCB7A";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText(em.cita, 78, y + 12);
+
+        // Franja de Juan 14:6
+        ctx.fillStyle = "rgba(31, 203, 122, 0.14)";
+        ctx.fillRect(54, 868, 612, 122);
+        ctx.fillStyle = "#1FCB7A";
+        ctx.font = "800 19px sans-serif";
+        ctx.fillText("JESÚS · JUAN 14:6", 78, 908);
+        ctx.fillStyle = "#F7EFE3";
+        ctx.font = "700 25px sans-serif";
+        ctx.fillText('"Yo soy el camino, y la verdad, y la vida."', 78, 954);
+
+        // Pie de amanecer beige protagonizado por VEN Y VE
+        ctx.fillStyle = "#F7EFE3";
+        ctx.fillRect(0, 1034, 720, 246);
+        ctx.fillStyle = "#1A1714";
+        ctx.font = "900 54px sans-serif";
+        ctx.fillText("VEN Y VE.", 54, 1122);
+        ctx.fillStyle = "#433A32";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText("Dios puede sanar todo lo que hoy llevas encima.", 54, 1170);
+        ctx.fillStyle = "#138F54";
+        ctx.font = "700 20px sans-serif";
+        ctx.fillText("IECA La Alborada · Guayaquil · Domingos 08:00 y 11:00", 54, 1214);
+      }
+
+      /* ======================================================================
+         9. SCROLL EN 4 ESTACIONES (ROJO -> AMARILLO -> VERDE -> ALBA)
+         ====================================================================== */
+      function configurarScroll() {
+        const secAmarillo = document.getElementById("estacion-amarillo");
+        const secVerde = document.getElementById("estacion-verde");
+        const secAlba = document.getElementById("estacion-alba");
+        const barraFill = document.getElementById("barra-progreso-fill");
+        const navPuntos = document.querySelectorAll(".nav-punto");
+        const revelables = document.querySelectorAll("[data-reveal]");
+        let ticking = false;
+
+        function revelarVisibles() {
+          const umbral = window.innerHeight * 1.15;
+          revelables.forEach((el) => {
+            if (!el.classList.contains("es-visible") && el.getBoundingClientRect().top <= umbral) {
+              el.classList.add("es-visible");
+            }
+          });
+        }
+
+        function actualizar() {
+          ticking = false;
+          const sy = window.scrollY || window.pageYOffset;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          if (barraFill) barraFill.style.width = Math.min(100, Math.max(6, (sy / maxScroll) * 100)) + "%";
+
+          const linea = window.innerHeight * 0.42;
+          let activa = "rojo";
+          if (secAlba && secAlba.getBoundingClientRect().top <= linea) activa = "alba";
+          else if (secVerde && secVerde.getBoundingClientRect().top <= linea) activa = "verde";
+          else if (secAmarillo && secAmarillo.getBoundingClientRect().top <= linea) activa = "amarillo";
+
+          if (document.body.getAttribute("data-estacion-actual") !== activa) {
+            document.body.setAttribute("data-estacion-actual", activa);
+            navPuntos.forEach((p) => {
+              if (p.dataset.estacion === activa) p.setAttribute("aria-current", "step");
+              else p.removeAttribute("aria-current");
+            });
+          }
+
+          revelarVisibles();
+        }
+
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(actualizar);
+          }
+        }, { passive: true });
+        window.addEventListener("resize", () => requestAnimationFrame(actualizar), { passive: true });
+
+        if ("IntersectionObserver" in window) {
+          document.documentElement.classList.add("js-activo");
+          const io = new IntersectionObserver((entradas) => {
+            entradas.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("es-visible");
+                io.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.02, rootMargin: "0px 0px 80px 0px" });
+          revelables.forEach((el) => io.observe(el));
+        }
+
+        actualizar();
+      }
+
+      function configurarSubidaFoto(inputId, imgId, placeholderId) {
+        const input = document.getElementById(inputId);
+        const img = document.getElementById(imgId);
+        const ph = document.getElementById(placeholderId);
+        if (!input || !img) return;
+        input.addEventListener("change", (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          img.src = URL.createObjectURL(file);
+          img.classList.add("cargada");
+          if (ph) ph.style.display = "none";
+          mostrarToast("Foto cargada.");
+        });
+      }
+
+      /* ======================================================================
+         10. INICIALIZACIÓN COMPLETA Y SEGURA
+         ====================================================================== */
+      function inicializar() {
+        construirEmociones();
+        construirDomingos();
+        seleccionarEmocion("cansancio", false);
+        renderizarSenal(0, false);
+        reiniciarRotacionSenales();
+        renderizarSenalSanidad(0, false);
+        reiniciarRotacionSanidad();
+        renderizarCieloLuces();
+        configurarBotonSoltar();
+        renderizarAgendaSemanal();
+        actualizarRelojYProxima();
+        setInterval(actualizarRelojYProxima, 30000);
+
+        const qrLista = document.getElementById("qr-rutas-lista");
+        if (qrLista) {
+          Object.values(QR_LUGARES).forEach((ruta) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-alba";
+            btn.dataset.slug = ruta.slug;
+            btn.textContent = ruta.codigo + " · " + ruta.nombreCorto;
+            btn.addEventListener("click", () => {
+              aplicarRutaQR(ruta.slug);
+              mostrarToast("Ruta: " + ruta.nombreCorto);
+            });
+            qrLista.appendChild(btn);
+          });
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const qrParam = params.get("q");
+        const emParam = params.get("e");
+        const paraParam = params.get("para");
+        const notaParam = params.get("nota");
+        const rutaInicial = (qrParam === "luz" || qrParam === "venyve") ? "venyve" : (qrParam && QR_LUGARES[qrParam] ? qrParam : "semaforo");
+        aplicarRutaQR(rutaInicial);
+
+        if (rutaInicial === "venyve" && paraParam) {
+          document.getElementById("titular-rojo").textContent = paraParam.slice(0, 22) + ", ven y ve.";
+        }
+        if (notaParam) {
+          const banner = document.getElementById("nota-recibida-banner");
+          const txt = document.getElementById("nota-recibida-texto");
+          if (banner && txt) {
+            txt.textContent = '"' + notaParam.slice(0, 120) + '"';
+            banner.classList.add("visible");
+          }
+        }
+        if (emParam && EMOCIONES.some((x) => x.id === emParam)) {
+          seleccionarEmocion(emParam, true);
+        }
+
+        // Estación 1: Señales de alba y seguridad vial
+        on("btn-otra-senal", "click", () => {
+          estado.indiceSenal = (estado.indiceSenal + 1) % SENALES_ALBA.length;
+          renderizarSenal(estado.indiceSenal, true);
+          reiniciarRotacionSenales();
+        });
+
+        on("btn-compartir-senal", "click", () => {
+          const s = SENALES_ALBA[estado.indiceSenal];
+          compartirOcopiar("VEN Y VE · IECA La Alborada", s.antes + s.resaltado + s.despues + " (" + s.cita + ") #VenYVe", window.location.href);
+        });
+
+        const guardarProgresoVial = () => {
+          const urlBase = window.location.href.split("?")[0].split("#")[0];
+          const qs = new URLSearchParams({ q: estado.qrActual, e: estado.emocionActual.id });
+          const urlGuardada = urlBase + "?" + qs.toString() + "#estacion-verde";
+          compartirOcopiar(
+            "VEN Y VE · Guardado para leer cuando te detengas",
+            "Guardé mi pausa de #VenYVe para leerla con calma cuando me estacione:",
+            urlGuardada
+          );
+        };
+
+        on("btn-guardar-despues", "click", guardarProgresoVial);
+        on("btn-cambio-verde", "click", guardarProgresoVial);
+
+        on("btn-ir-info", "click", () => {
+          const det = document.getElementById("det-dudas");
+          if (det) det.open = true;
+          const sec = document.getElementById("seccion-te-interesa");
+          if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Estación 2: Emociones y herramientas
+        on("btn-cambiar-emocion", "click", volverASeleccionEmocion);
+
+        const abrirRespiro = () => {
+          document.getElementById("respiro-oracion").textContent = estado.emocionActual.oracion;
+          document.getElementById("respiro-fase").textContent = "Listo";
+          document.getElementById("respiro-segundos").textContent = "15s";
+          document.getElementById("respiro-circulo").className = "respiro-circulo";
+          const b = document.getElementById("btn-iniciar-respiro");
+          b.disabled = false;
+          b.textContent = "Iniciar pausa (15 s)";
+          abrirModal("dialog-respiro");
+        };
+
+        const abrirTarjeta = () => {
+          dibujarTarjetaEsperanza();
+          abrirModal("dialog-tarjeta");
+        };
+
+        const abrirPasaLuz = () => {
+          const sel = document.getElementById("luz-emocion");
+          if (sel && Array.from(sel.options).some((o) => o.value === estado.emocionActual.id)) {
+            sel.value = estado.emocionActual.id;
+          }
+          abrirModal("dialog-pasa-luz");
+        };
+
+        on("btn-respiro-ambar", "click", abrirRespiro);
+        on("btn-respiro-verde", "click", abrirRespiro);
+        on("btn-iniciar-respiro", "click", iniciarRespiro15s);
+
+        on("btn-tarjeta-verde", "click", abrirTarjeta);
+        on("btn-historia-916-final", "click", abrirTarjeta);
+
+        on("btn-pasa-luz-final", "click", abrirPasaLuz);
+
+        on("btn-historia-modal", "click", () => {
+          document.getElementById("historia-autor").textContent = estado.emocionActual.autor;
+          document.getElementById("subtitulo-texto").textContent = estado.emocionActual.historia[0];
+          document.getElementById("subtitulo-barra").style.width = "0%";
+          document.getElementById("btn-reproducir-historia").textContent = "Leer historia (10 s)";
+          abrirModal("dialog-historia");
+        });
+        on("btn-reproducir-historia", "click", reproducirHistoriaEnSilencio);
+
+        on("btn-oracion-ambar", "click", () => abrirModal("dialog-oracion"));
+        on("btn-oracion-verde", "click", () => abrirModal("dialog-oracion"));
+        on("btn-paso-verde", "click", () => abrirModal("dialog-primer-paso"));
+        on("btn-paso-fe-final", "click", () => abrirModal("dialog-primer-paso"));
+
+        // Estación 3 (Verde): Señales de sanidad
+        on("btn-otra-sanidad", "click", () => {
+          estado.indiceSanidad = (estado.indiceSanidad + 1) % SENALES_SANIDAD.length;
+          renderizarSenalSanidad(estado.indiceSanidad, true);
+          reiniciarRotacionSanidad();
+        });
+
+        on("btn-compartir-sanidad", "click", () => {
+          const s = SENALES_SANIDAD[estado.indiceSanidad];
+          compartirOcopiar(
+            "VEN Y VE · Luz verde para sanar",
+            s.antes + s.resaltado + s.despues + " " + s.verso + " (" + s.cita + ") #VenYVe",
+            window.location.href
+          );
+        });
+
+        // Enviar "Ven y ve" a 1 persona (Haz como Felipe)
+        const registrarYConstruirLuz = () => {
+          const emo = document.getElementById("luz-emocion").value;
+          const nom = document.getElementById("luz-nombre").value.trim();
+          const nota = document.getElementById("luz-nota-personal").value.trim();
+
+          if (nota) {
+            LUCES_CIUDAD.unshift({
+              texto: '"' + nota + '"',
+              autor: "#VenYVe · Nota recién compartida",
+              tipo: "verde"
+            });
+            estado.indiceLuz = 0;
+            renderizarCieloLuces();
+          }
+
+          const urlBase = window.location.href.split("?")[0].split("#")[0];
+          const qs = new URLSearchParams({ q: "venyve", e: emo });
+          if (nom) qs.set("para", nom);
+          if (nota) qs.set("nota", nota);
+          return {
+            url: urlBase + "?" + qs.toString(),
+            texto: (nom ? nom + ", " : "") + "pensé en ti hoy. Tómate 40 segundos para abrir esto (Ven y ve · Juan 1:46):"
+          };
+        };
+
+        on("btn-enviar-luz-wa", "click", () => {
+          const { url, texto } = registrarYConstruirLuz();
+          cerrarModal(document.getElementById("dialog-pasa-luz"));
+          mostrarToast("Invitación Ven y ve lista para enviar.");
+          window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + url), "_blank", "noopener,noreferrer");
+        });
+
+        on("btn-copiar-luz-link", "click", () => {
+          const { url, texto } = registrarYConstruirLuz();
+          cerrarModal(document.getElementById("dialog-pasa-luz"));
+          copiarTextoSeguro(texto + " " + url, "Enlace personalizado Ven y ve copiado.");
+        });
+
+        // Estación 4 (Alba): Planificador, acordeón exclusivo, escudo y agenda
+        document.querySelectorAll("#chips-servicios button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            estado.horaServicio = btn.dataset.hora;
+            document.querySelectorAll("#chips-servicios button").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+            actualizarEnlacesVisita(true);
+          });
+        });
+
+        on("btn-ics", "click", descargarICS);
+
+        on("btn-invitar-amigo", "click", () => {
+          const dom = estado.domingos[estado.indiceDomingo];
+          compartirOcopiar(
+            "¿Vamos este domingo?",
+            "Hola, pienso ir este " + (dom ? dom.largo : "domingo") + " a las " + estado.horaServicio + " a IECA La Alborada. ¿Me acompañas?",
+            window.location.href
+          );
+        });
+
+        const acordeones = document.querySelectorAll("#acordeon-lista .acordeon-item");
+        acordeones.forEach((det) => {
+          det.addEventListener("toggle", () => {
+            if (det.open) {
+              acordeones.forEach((otro) => {
+                if (otro !== det && otro.open) otro.open = false;
+              });
+            }
+          });
+        });
+
+        document.querySelectorAll("#pilares-botones .btn-pilar").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = PILARES_IECA[btn.dataset.pilar];
+            if (!p) return;
+            document.querySelectorAll("#pilares-botones .btn-pilar").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+            document.getElementById("pilar-titulo").textContent = p.titulo;
+            document.getElementById("pilar-desc").textContent = p.desc;
+            document.getElementById("pilar-cita").textContent = p.cita;
+            document.getElementById("pilar-detalle").style.borderLeftColor = p.color;
+          });
+        });
+
+        document.querySelectorAll("#filtros-agenda button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            estado.filtroAgenda = btn.dataset.filtro;
+            document.querySelectorAll("#filtros-agenda button").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+            renderizarAgendaSemanal();
+          });
+        });
+
+        // Acciones dentro de modales
+        on("btn-descargar-png", "click", () => {
+          const link = document.createElement("a");
+          link.download = "VenYVe-" + estado.emocionActual.id + ".png";
+          link.href = document.getElementById("canvas-tarjeta").toDataURL("image/png");
+          link.click();
+          mostrarToast("Póster #VenYVe descargado.");
+        });
+
+        on("btn-compartir-png", "click", () => {
+          const em = estado.emocionActual;
+          copiarTextoSeguro(
+            em.nombre + " → " + em.sanidadCorta + "\n" + em.frase + "\n" + em.versiculo + " (" + em.cita + ")\n#VenYVe · Juan 1:46 · IECA La Alborada",
+            "Texto #VenYVe copiado para tu Estado."
+          );
+        });
+
+        const textoOracion = () => {
+          const cat = document.getElementById("oracion-categoria").value;
+          const det = document.getElementById("oracion-texto").value.trim();
+          const nom = document.getElementById("oracion-nombre").value.trim() || "Anónimo";
+          return "Hola IECA La Alborada, dejo un pedido de oración (" + cat + ") de " + nom + (det ? ": " + det : ".");
+        };
+
+        on("btn-enviar-oracion-wa", "click", () => {
+          const base = IGLESIA.whatsappNumero ? "https://wa.me/" + IGLESIA.whatsappNumero + "?text=" : "https://wa.me/?text=";
+          window.open(base + encodeURIComponent(textoOracion()), "_blank", "noopener,noreferrer");
+        });
+        on("btn-copiar-oracion", "click", () => copiarTextoSeguro(textoOracion(), "Pedido copiado."));
+
+        on("btn-copiar-pasos", "click", () => {
+          copiarTextoSeguro("Mi primer paso con Jesús hoy:\n1. Jesús, hoy te necesito.\n2. Recibo tu perdón y sanidad.\n3. Ven y ve · IECA La Alborada (Domingos 08:00 y 11:00).", "Pasos copiados.");
+        });
+        on("btn-avisar-paso-wa", "click", () => {
+          const base = IGLESIA.whatsappNumero ? "https://wa.me/" + IGLESIA.whatsappNumero + "?text=" : "https://wa.me/?text=";
+          window.open(base + encodeURIComponent("Hola IECA La Alborada, hoy di un paso para acercarme a Jesús desde la campaña Ven y ve."), "_blank", "noopener,noreferrer");
+        });
+
+        // Controles superiores y cierre de modales
+        on("btn-modo-sol", "click", (ev) => {
+          const onSol = document.body.classList.toggle("modo-sol");
+          ev.currentTarget.setAttribute("aria-pressed", onSol ? "true" : "false");
+          mostrarToast(onSol ? "Modo Sol Fuerte activado." : "Modo visual estándar.");
+        });
+        on("btn-qr-panel", "click", () => abrirModal("dialog-qr"));
+
+        document.querySelectorAll("[data-cerrar-dialog]").forEach((btn) => {
+          btn.addEventListener("click", () => cerrarModal(btn.closest("dialog")));
+        });
+        document.querySelectorAll("dialog.modal-alba").forEach((d) => {
+          d.addEventListener("click", (ev) => { if (ev.target === d) cerrarModal(d); });
+        });
+
+        configurarSubidaFoto("input-foto-fachada", "img-foto-fachada", "placeholder-fachada");
+        configurarSubidaFoto("input-foto-interior", "img-foto-interior", "placeholder-interior");
+        configurarScroll();
+      }
+
+      function arrancar() {
+        try {
+          inicializar();
+        } catch (err) {
+          console.error("Error al iniciar:", err);
+          document.documentElement.classList.remove("js-activo");
+        }
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
+      else arrancar();
+    })();
+  </script>
+</body>
+</html>
