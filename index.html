@@ -2462,13 +2462,16 @@
     .reanudar-cinta {
       position: fixed;
       left: 50%;
-      bottom: 18px;
+      /* Por encima de la acción flotante, para que no se estorben. */
+      bottom: 74px;
       transform: translate3d(-50%, 22px, 0);
       z-index: var(--z-toast);
       display: none;
       align-items: center;
       gap: 10px;
-      max-width: min(94vw, 460px);
+      /* Ancho explícito: en posición fija el cuadro se encoge al contenido y
+         el texto acababa partido en una palabra por línea. */
+      width: min(94vw, 460px);
       padding: 10px 10px 10px 16px;
       border-radius: 999px;
       border: 1.5px solid rgba(245, 196, 56, 0.55);
