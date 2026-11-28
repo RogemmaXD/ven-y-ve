@@ -1893,7 +1893,9 @@
 
     .redes-pills-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      /* Tres columnas fijas dejaban 94 px por píldora y "Instagram" se salía
+         del borde. Con auto-fit pasan a dos filas cuando no caben. */
+      grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
       gap: 8px;
     }
 
