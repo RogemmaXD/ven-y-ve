@@ -4709,12 +4709,14 @@
              Con dedo o ratón no se toca el foco: moverlo mientras el
              desplazamiento está en marcha lo cancela, y el botón parece
              muerto aunque la dirección sí haya cambiado. */
+          /* Ojo con "instant": el CSS de la página pone scroll-behavior:smooth,
+             y "auto" se remite a esa regla, así que volvería a animarse. */
           if (ev.detail === 0) {
-            window.scrollTo({ top: y, behavior: "auto" });
+            window.scrollTo({ top: y, behavior: "instant" });
             if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
             destino.focus({ preventScroll: true });
           } else {
-            window.scrollTo({ top: y, behavior: prefiereMenosMovimiento ? "auto" : "smooth" });
+            window.scrollTo({ top: y, behavior: prefiereMenosMovimiento ? "instant" : "smooth" });
           }
 
           /* La dirección sigue reflejando dónde está, pero sin llenar el
