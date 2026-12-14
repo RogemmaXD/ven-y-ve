@@ -1,10 +1,27 @@
-# VEN Y VE · IECA "La Alborada"
+# Ven y ve · Kit de evangelismo para iglesias
+
+La portada (`index.html`) es la plataforma: cualquier iglesia elige una campaña, un diseño de tratado, cambia los textos y el versículo, y descarga sus impresos con QR y la página web que los recibe.
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | Portada y estudio. También redirige los QR antiguos de IECA a `ieca/` |
+| `data.js` | Campañas, emociones y banco de versículos (Reina-Valera 1909) |
+| `formats.js` | Los diseños imprimibles (tratados, tarjetas, afiche) |
+| `app.js` | Lógica del estudio: datos de la iglesia, personalización, vista previa y descargas |
+| `img/` | Miniaturas reales de cada diseño |
+| `ieca/` | La campaña original de IECA La Alborada |
+
+**Los QR ya impresos siguen funcionando.** Cualquier enlace a la portada con `?q=`, `?e=`, `?para=`, `?nota=`, `?editor=` o `#estacion-…` se abre automáticamente en `ieca/` con los mismos parámetros.
+
+---
+
+# Campaña original: VEN Y VE · IECA "La Alborada" (carpeta `ieca/`)
 
 Página de una sola pantalla para invitar a personas sin relación previa con la
 iglesia. El recorrido imita un semáforo: **rojo** (pausa) → **amarillo** (qué
 llevas encima hoy) → **verde** (lo que Dios sana) → **alba** (la invitación).
 
-Publicada en <https://rogemmaxd.github.io/ven-y-ve/>.
+Publicada en <https://rogemmaxd.github.io/ven-y-ve/ieca/> (los QR antiguos de la portada llegan aquí solos).
 
 ---
 
